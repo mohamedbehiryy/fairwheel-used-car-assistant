@@ -1,0 +1,34 @@
+# Virtual environment (recreate with requirements.txt)
+.venv/
+# Alternative virtual environment name
+venv/
+
+# Python bytecode cache folders
+__pycache__/
+# Compiled Python files
+*.pyc
+
+# Jupyter notebook autosave checkpoints
+.ipynb_checkpoints/
+
+# Raw datasets (large / possibly licensed; download separately)
+data/raw/
+
+# Trained models (large, reproducible from code)
+models/*
+# ...but keep the empty models/ folder in git
+!models/.gitkeep
+# Pickled objects / saved models anywhere
+*.pkl
+# Joblib-saved models anywhere
+*.joblib
+
+# Secrets and environment variables
+.env
+
+# macOS Finder metadata
+.DS_Store
+
+# Personal VS Code settings
+.vscode/
+
