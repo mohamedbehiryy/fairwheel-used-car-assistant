@@ -68,6 +68,8 @@ docs/          images and diagrams for the Wiki
 
 Requires Python 3.13 or newer.
 
+macOS: run `brew install portaudio` before installing the requirements (needed for PyAudio).
+
 ```bash
 python3.13 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
