@@ -49,7 +49,7 @@ https://www.kaggle.com/datasets/wspirat/germany-used-cars-dataset-2023
 - Columns include brand, model, color, registration date, year, price in euro,
   power (kW/PS), transmission type, fuel type, fuel consumption, mileage and
   offer description
-- Licence: <LICENCE FROM THE KAGGLE PAGE>
+- Licence: CC0: Public Domain
 
 The dataset is **not** included in this repository because of its size.
 Download it from Kaggle and place the CSV file at `data/raw/data.csv`.
