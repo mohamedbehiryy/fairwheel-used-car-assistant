@@ -43,3 +43,11 @@ print(df["transmission_type"].value_counts())
 
 print("\nFuel types (top 15):")
 print(df["fuel_type"].value_counts().head(15))
+
+# Rare brands show how unbalanced the brand distribution is.
+print("\nSmallest brands (bottom 10):")
+print(df["brand"].value_counts().tail(10))
+
+# Electric cars have no fuel consumption in litres, so they explain part of the gaps.
+print("\nMissing fuel_consumption_l_100km by fuel type (top 6):")
+print(df.loc[df["fuel_consumption_l_100km"].isna(), "fuel_type"].value_counts().head(6))
