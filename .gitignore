@@ -13,6 +13,7 @@ __pycache__/
 
 # Raw datasets (large / possibly licensed; download separately)
 data/raw/
+data/processed/
 
 # Trained models (large, reproducible from code)
 models/*
