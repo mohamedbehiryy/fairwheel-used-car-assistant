@@ -55,19 +55,31 @@ before = len(df)
 df = df[keep]
 print(f"{'3. Plausibility filters':40} | removed {before - len(df):>7,} | left {len(df):>7,}")
 
-# Step 4: "Unknown" is missing data written as text. As a real NaN, pandas and
+# Step 4: some offers have only the brand as model name (e.g. model "Mercedes-Benz").
+# Without a real model name there is no fair group of similar cars to compare
+# against: "Mercedes-Benz" could be an A-Class or an S-Class. Brand and model are
+# compared case-insensitively, with "-" treated as a space and repeated spaces
+# collapsed, so "mercedes-benz" matches "Mercedes-Benz".
+def normalize(s):
+    return s.astype(str).str.lower().str.replace("-", " ", regex=False).str.split().str.join(" ")
+
+before = len(df)
+df = df[normalize(df["model"]) != normalize(df["brand"])]
+print(f"{'4. Remove model == brand':40} | removed {before - len(df):>7,} | left {len(df):>7,}")
+
+# Step 5: "Unknown" is missing data written as text. As a real NaN, pandas and
 # scikit-learn treat it as missing instead of as an extra category.
 for col in ["transmission_type", "fuel_type"]:
     print(f"   {col}: {(df[col] == 'Unknown').sum():,} 'Unknown' replaced with NaN")
     df[col] = df[col].replace("Unknown", np.nan)
-print(f"{'4. Unknown -> NaN (no rows dropped)':40} | removed {0:>7,} | left {len(df):>7,}")
+print(f"{'5. Unknown -> NaN (no rows dropped)':40} | removed {0:>7,} | left {len(df):>7,}")
 
-# Step 5: fuel consumption is text like "10,9 l/100 km". How to convert it is
+# Step 6: fuel consumption is text like "10,9 l/100 km". How to convert it is
 # decided later, so here it is only inspected.
 for col in ["fuel_consumption_l_100km", "fuel_consumption_g_km"]:
     print(f"   {col}: dtype={df[col].dtype}")
     print("   examples:", df[col].dropna().sample(5, random_state=42).tolist())
-print(f"{'5. Inspect fuel consumption (no change)':40} | removed {0:>7,} | left {len(df):>7,}")
+print(f"{'6. Inspect fuel consumption (no change)':40} | removed {0:>7,} | left {len(df):>7,}")
 
 # Check: shifted rows can still hide here, e.g. "Automatic" or a date in
 # fuel_type. Only printed for now, nothing is removed.
@@ -83,10 +95,10 @@ for col in ["year", "power_kw", "mileage_in_km"]:
 df["power_ps"] = df["power_ps"].astype("Int64")
 print()
 
-# Step 6: save the cleaned data as the input for the next steps. The original
+# Step 7: save the cleaned data as the input for the next steps. The original
 # row index is kept so every row can be traced back to the raw file.
 os.makedirs("data/processed", exist_ok=True)
 df.to_csv("data/processed/cars_clean.csv")
-print(f"{'6. Save data/processed/cars_clean.csv':40} | removed {0:>7,} | left {len(df):>7,}")
+print(f"{'7. Save data/processed/cars_clean.csv':40} | removed {0:>7,} | left {len(df):>7,}")
 print("\nFinal shape:", df.shape)
 print(f"New median price: {df['price_in_euro'].median():,.0f} EUR")
