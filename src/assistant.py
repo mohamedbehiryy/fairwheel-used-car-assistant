@@ -12,17 +12,17 @@ import pandas as pd
 import streamlit as st
 
 from src.features import (
-    CATEGORICAL_FEATURES, CLASSIFIER_FEATURES, REFERENCE_YEAR, REGRESSION_FEATURES, add_features,
+    CATEGORICAL_FEATURES, CLASSIFIER_FEATURES, FIRST_YEAR, REFERENCE_YEAR, REGRESSION_FEATURES,
+    add_features,
 )
+# Imported, not typed again, so the app uses exactly the label limits.
+from src.labels import GOOD_DEAL_MAX_RATIO, OVERPRICED_MIN_RATIO
 
 # Project folder, so the files are found no matter where streamlit is started.
 ROOT = Path(__file__).resolve().parent.parent
 # Choice in the sidebar -> part of the joblib file name.
 TRAINING_DATA = {"Real data": "real", "Real + fake data": "with_fake"}
 DEAL_CLASSES = ["good deal", "fair", "overpriced"]
-# Same limits as in code_06_create_label.py.
-GOOD_DEAL_MAX_RATIO = 0.90
-OVERPRICED_MIN_RATIO = 1.10
 # One model name covers weak and strong engine versions (Golf: 55-228 kW for
 # 98 % of the offers), so a wide range is normal. Outside half to double the
 # typical power it is most likely a typo (only 0.9 % of real offers).
@@ -63,11 +63,18 @@ def known_models(training_data):
     return set(encoder.categories_[i]) - set(encoder.infrequent_categories_[i])
 
 
+def dataset_size(name):
+    """Number of cars in 'real training cars', 'real test cars' or 'fake cars' (made by code_11)."""
+    sizes = load_csv("data/dataset-sizes.csv")
+    return int(sizes.loc[sizes["data set"] == name, "cars"].iloc[0])
+
+
 def choose_training_data():
     """Sidebar switch, so both versions of each model (with and without fake data) can be used."""
     return st.sidebar.radio(
         "Model trained on", list(TRAINING_DATA),
-        help="Real data: 158,400 real offers. Real + fake data: the same offers plus 16,924 fake ones.",
+        help=f"Real data: {dataset_size('real training cars'):,} real offers. Real + fake data: "
+             f"the same offers plus {dataset_size('fake cars'):,} fake ones.",
     )
 
 
@@ -87,7 +94,7 @@ def car_form(training_data):
 
     # The default values are the typical values of the chosen model. The model
     # name is part of each key, so the defaults change when another model is chosen.
-    year = left.number_input("First registration year", 1995, REFERENCE_YEAR,
+    year = left.number_input("First registration year", FIRST_YEAR, REFERENCE_YEAR,
                              int(typical["year"]), key=f"year {model}")
     mileage = right.number_input("Mileage (km)", 0, 1_000_000, int(typical["mileage_in_km"]),
                                  step=5_000, key=f"mileage {model}")
@@ -159,9 +166,18 @@ def class_from_ratio(ratio):
     return "fair"
 
 
-def median_error(training_data):
-    """Median % error of the price model on the real test cars (docs/models/final_metrics.csv)."""
+def final_metric(task, training_data, column):
+    """One test score of the final models, e.g. ('deal', 'Real data', 'accuracy').
+
+    Read from docs/models/final_metrics.csv (made by code_10), so the app always
+    shows the scores of the models it really uses.
+    """
     metrics = load_csv("docs/models/final_metrics.csv")
     data = "real" if training_data == "Real data" else "real + fake"
-    row = metrics[(metrics["model"] == "price") & (metrics["training data"] == data)]
-    return float(row["median error (%)"].iloc[0])
+    row = metrics[(metrics["model"] == task) & (metrics["training data"] == data)]
+    return float(row[column].iloc[0])
+
+
+def median_error(training_data):
+    """Median % error of the price model on the real test cars."""
+    return final_metric("price", training_data, "median error (%)")

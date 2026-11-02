@@ -1,15 +1,15 @@
-"""Real data: a random sample of 5,000 real offers (made by code_11_app_data.py)."""
+"""Real data: a random sample of the real offers (made by code_11_app_data.py)."""
 import matplotlib.pyplot as plt
 import streamlit as st
 
-from src.assistant import DEAL_CLASSES, brand_names, load_csv
-
-st.title("Real data")
-st.write("A random sample of 5,000 real used-car offers from AutoScout24, taken from the "
-         "cleaned and labelled training data (158,400 offers).")
+from src.assistant import DEAL_CLASSES, brand_names, dataset_size, load_csv
 
 df = load_csv("data/real-data-sample.csv")
 names = brand_names()
+
+st.title("Real data")
+st.write(f"A random sample of {len(df):,} real used-car offers from AutoScout24, taken from the "
+         f"cleaned and labelled training data ({dataset_size('real training cars'):,} offers).")
 
 # Filters: an empty brand list means all brands.
 left, right = st.columns(2)

@@ -6,6 +6,8 @@ small files from data/processed/train.csv that are stored in git:
   typical year, mileage, power, fuel type and transmission (the default values
   of the input form in the app)
 - data/real-data-sample.csv: 5,000 random real cars for the real-data page
+- data/dataset-sizes.csv: number of real training, real test and fake cars,
+  so the app can show them without typing the numbers into the code
 
 Run with: .venv/bin/python code_11_app_data.py
 """
@@ -71,3 +73,16 @@ print(f"\n3. Saved data/real-data-sample.csv, shape: {sample.shape}")
 for col in ["fuel_type", "transmission_type", "color"]:
     missing = set(train[col].dropna()) - set(sample[col].dropna())
     print(f"   {col}: {sample[col].nunique()} values in the sample, missing: {sorted(missing) or 'none'}")
+
+# Step 4: the app tells the user how many cars the models learned from and
+# were tested on. These numbers change whenever the data is rebuilt, so they
+# are saved here instead of being typed into the app.
+test = pd.read_csv("data/processed/test.csv", index_col=0, low_memory=False)
+fake = pd.read_csv("data/fake-data.csv", low_memory=False)
+sizes = pd.DataFrame({
+    "data set": ["real training cars", "real test cars", "fake cars"],
+    "cars": [len(train), len(test), len(fake)],
+})
+sizes.to_csv("data/dataset-sizes.csv", index=False)
+print("\n4. Saved data/dataset-sizes.csv:")
+print(sizes.to_string(index=False))

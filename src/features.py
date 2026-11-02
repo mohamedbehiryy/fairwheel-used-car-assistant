@@ -10,6 +10,8 @@ from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
 # The data was collected in 2023.
 REFERENCE_YEAR = 2023
+# Oldest first-registration year in the cleaned data (code_04_clean_data.py).
+FIRST_YEAR = 1995
 # Too few offers to learn from, so they are merged into one "Other" group.
 RARE_FUELS = ["Hydrogen", "Ethanol", "Other"]
 

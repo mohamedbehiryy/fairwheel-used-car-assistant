@@ -14,14 +14,13 @@ import pandas as pd
 from faker import Faker
 
 from src.features import REFERENCE_YEAR, add_features
+from src.labels import GOOD_DEAL_MAX_RATIO, OVERPRICED_MIN_RATIO
 
 N_FAKE = 20_000          # about 13 % of the 158,400 real training cars
 SEED = 42                # same fake data on every run
 
 # Same label rules as code_06_create_label.py.
 MIN_GROUP_SIZE = 5
-GOOD_DEAL_MAX_RATIO = 0.90
-OVERPRICED_MIN_RATIO = 1.10
 RATIO_MIN, RATIO_MAX = 0.5, 2.0
 MILEAGE_BINS = [0, 50_000, 100_000, 150_000, 200_000, np.inf]
 MILEAGE_LABELS = ["0-50k", "50-100k", "100-150k", "150-200k", "over 200k"]

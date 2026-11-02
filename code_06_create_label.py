@@ -8,13 +8,13 @@ Run with: .venv/bin/python code_06_create_label.py
 import numpy as np
 import pandas as pd
 
+# The good-deal and overpriced limits are in src/labels.py, because the app
+# must use exactly the same limits.
+from src.labels import GOOD_DEAL_MAX_RATIO, OVERPRICED_MIN_RATIO
+
 # A group needs at least this many cars, otherwise its median is not a
 # reliable "fair price" (with 1-4 cars one odd offer moves it a lot).
 MIN_GROUP_SIZE = 5
-# A car at least 10 % cheaper than similar cars counts as a good deal,
-# at least 10 % more expensive as overpriced. In between is fair.
-GOOD_DEAL_MAX_RATIO = 0.90
-OVERPRICED_MIN_RATIO = 1.10
 # A car at less than half or more than double the price of similar cars is
 # most likely a price typo or a very different variant, not a real deal.
 RATIO_MIN = 0.5

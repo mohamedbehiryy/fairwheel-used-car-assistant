@@ -1,0 +1,7 @@
+# FairWheel colours for all pages of the app.
+[theme]
+base = "light"
+primaryColor = "#14B8A6"
+textColor = "#1E2A44"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"

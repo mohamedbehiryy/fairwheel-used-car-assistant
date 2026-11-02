@@ -1,0 +1,39 @@
+training data,part,item,cars,percent,percent of
+real,confusion matrix,good deal -> good deal,3359,67.0,true good deal
+real,confusion matrix,good deal -> fair,1640,32.7,true good deal
+real,confusion matrix,good deal -> overpriced,17,0.3,true good deal
+real,confusion matrix,fair -> good deal,500,2.3,true fair
+real,confusion matrix,fair -> fair,20273,95.0,true fair
+real,confusion matrix,fair -> overpriced,577,2.7,true fair
+real,confusion matrix,overpriced -> good deal,20,0.3,true overpriced
+real,confusion matrix,overpriced -> fair,1704,29.1,true overpriced
+real,confusion matrix,overpriced -> overpriced,4139,70.6,true overpriced
+real,error type,neighbour: good deal <-> fair,2140,48.0,all errors
+real,error type,neighbour: fair <-> overpriced,2281,51.2,all errors
+real,error type,neighbour errors (total),4421,99.2,all errors
+real,error type,big: good deal <-> overpriced,37,0.8,all errors
+real,error type,all errors,4458,100.0,all errors
+real,near a limit,errors with ratio within ±0.03 of 0.9/1.1,2218,49.8,all errors
+real,near a limit,errors further away from the limits,2240,50.2,all errors
+real,near a limit,test cars with ratio within ±0.03 of a limit,7161,22.2,all test cars
+real,near a limit,error rate of cars near a limit,2218,31.0,test cars near a limit
+real,near a limit,error rate of cars further away,2240,8.9,test cars further away
+real + fake,confusion matrix,good deal -> good deal,3452,68.8,true good deal
+real + fake,confusion matrix,good deal -> fair,1544,30.8,true good deal
+real + fake,confusion matrix,good deal -> overpriced,20,0.4,true good deal
+real + fake,confusion matrix,fair -> good deal,506,2.4,true fair
+real + fake,confusion matrix,fair -> fair,20227,94.7,true fair
+real + fake,confusion matrix,fair -> overpriced,617,2.9,true fair
+real + fake,confusion matrix,overpriced -> good deal,21,0.4,true overpriced
+real + fake,confusion matrix,overpriced -> fair,1584,27.0,true overpriced
+real + fake,confusion matrix,overpriced -> overpriced,4258,72.6,true overpriced
+real + fake,error type,neighbour: good deal <-> fair,2050,47.8,all errors
+real + fake,error type,neighbour: fair <-> overpriced,2201,51.3,all errors
+real + fake,error type,neighbour errors (total),4251,99.0,all errors
+real + fake,error type,big: good deal <-> overpriced,41,1.0,all errors
+real + fake,error type,all errors,4292,100.0,all errors
+real + fake,near a limit,errors with ratio within ±0.03 of 0.9/1.1,2157,50.3,all errors
+real + fake,near a limit,errors further away from the limits,2135,49.7,all errors
+real + fake,near a limit,test cars with ratio within ±0.03 of a limit,7161,22.2,all test cars
+real + fake,near a limit,error rate of cars near a limit,2157,30.1,test cars near a limit
+real + fake,near a limit,error rate of cars further away,2135,8.5,test cars further away

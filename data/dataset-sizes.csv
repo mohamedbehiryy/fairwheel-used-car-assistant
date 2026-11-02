@@ -1,0 +1,4 @@
+data set,cars
+real training cars,128916
+real test cars,32229
+fake cars,14653
