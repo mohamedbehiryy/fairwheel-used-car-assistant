@@ -25,7 +25,10 @@ OVERPRICED_MIN_RATIO = 1.10
 RATIO_MIN, RATIO_MAX = 0.5, 2.0
 MILEAGE_BINS = [0, 50_000, 100_000, 150_000, 200_000, np.inf]
 MILEAGE_LABELS = ["0-50k", "50-100k", "100-150k", "150-200k", "over 200k"]
-GROUP_COLS = ["brand", "model", "year", "mileage_band", "fuel_type"]
+POWER_BINS = [0, 60, 80, 100, 125, 150, 200, 250, np.inf]
+POWER_LABELS = ["up to 60 kW", "61-80 kW", "81-100 kW", "101-125 kW", "126-150 kW",
+                "151-200 kW", "201-250 kW", "over 250 kW"]
+GROUP_COLS = ["brand", "model", "year", "mileage_band", "fuel_type", "transmission_type", "power_band"]
 
 rng = np.random.default_rng(SEED)
 fake = Faker("de_DE")
@@ -84,6 +87,11 @@ fake_cars = add_features(fake_cars)
 fake_cars["log_price"] = np.log(fake_cars["price_in_euro"])
 fake_cars["mileage_band"] = pd.cut(
     fake_cars["mileage_in_km"], bins=MILEAGE_BINS, labels=MILEAGE_LABELS, right=False
+).astype(str)
+# The power is taken over from the template car, but the band is recomputed
+# anyway, so the fake data is built with exactly the same rule as the real data.
+fake_cars["power_band"] = pd.cut(
+    fake_cars["power_kw"], bins=POWER_BINS, labels=POWER_LABELS
 ).astype(str)
 
 # Step 8: deal class with the same rule as the real data. The reference price

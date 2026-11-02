@@ -56,7 +56,7 @@ not_used = {
     "registration_date": "same information as year (car_age)",
     "fuel_consumption_l_100km / _g_km": "text with mixed units, not converted yet",
     "offer_description": "short titles, too little information",
-    "group_median_price, group_size, ratio, mileage_band": "label helper columns, using them would leak the answer",
+    "group_median_price, group_size, ratio, mileage_band, power_band": "label helper columns, using them would leak the answer",
 }
 print("\n5. Columns not used as features:")
 for col, why in not_used.items():

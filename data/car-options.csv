@@ -1,534 +1,487 @@
 brand,brand_name,model,offers,year,mileage_in_km,power_kw,fuel_type,transmission_type
-alfa-romeo,Alfa Romeo,Alfa Romeo Giulia,134,2022,6000,206,Petrol,Automatic
-alfa-romeo,Alfa Romeo,Alfa Romeo Giulietta,60,2013,95000,110,Petrol,Manual
-alfa-romeo,Alfa Romeo,Alfa Romeo MiTo,33,2010,120000,70,Petrol,Manual
-alfa-romeo,Alfa Romeo,Alfa Romeo Stelvio,276,2020,30000,206,Petrol,Automatic
-alfa-romeo,Alfa Romeo,Alfa Romeo Tonale,126,2022,0,115,Hybrid,Automatic
-aston-martin,Aston Martin,Aston Martin DB11,21,2021,8000,375,Petrol,Automatic
-aston-martin,Aston Martin,Aston Martin DBX,26,2022,5000,520,Petrol,Automatic
-aston-martin,Aston Martin,Aston Martin V8,29,2020,14000,375,Petrol,Automatic
-audi,Audi,Audi A1,983,2017,52000,81,Petrol,Manual
-audi,Audi,Audi A2,24,2002,206000,55,Petrol,Manual
-audi,Audi,Audi A3,2535,2015,96000,110,Petrol,Manual
-audi,Audi,Audi A4,2497,2015,127000,125,Diesel,Automatic
-audi,Audi,Audi A4 allroad,89,2018,107000,160,Diesel,Automatic
-audi,Audi,Audi A5,1293,2016,100000,140,Diesel,Automatic
-audi,Audi,Audi A6,2124,2015,137000,169,Diesel,Automatic
-audi,Audi,Audi A6 allroad,137,2017,107000,200,Diesel,Automatic
-audi,Audi,Audi A7,180,2016,121000,220,Diesel,Automatic
-audi,Audi,Audi A8,92,2015,124000,210,Diesel,Automatic
-audi,Audi,Audi Q2,422,2019,35000,110,Petrol,Automatic
-audi,Audi,Audi Q3,833,2018,54000,110,Petrol,Automatic
-audi,Audi,Audi Q4 e-tron,55,2022,7000,150,Electric,Automatic
-audi,Audi,Audi Q5,798,2017,94000,150,Diesel,Automatic
-audi,Audi,Audi Q7,288,2016,138000,200,Diesel,Automatic
-audi,Audi,Audi Q8,72,2022,18000,210,Diesel,Automatic
-audi,Audi,Audi R8,60,2016,32000,434,Petrol,Automatic
-audi,Audi,Audi RS Q3,40,2021,20000,294,Petrol,Automatic
-audi,Audi,Audi RS Q8,27,2022,6000,441,Petrol,Automatic
-audi,Audi,Audi RS3,118,2019,33000,294,Petrol,Automatic
-audi,Audi,Audi RS4,31,2019,51000,331,Petrol,Automatic
-audi,Audi,Audi RS5,50,2019,35000,331,Petrol,Automatic
-audi,Audi,Audi RS6,73,2018,44000,441,Petrol,Automatic
-audi,Audi,Audi S3,139,2019,45000,228,Petrol,Automatic
-audi,Audi,Audi S4,26,2017,94000,254,Petrol,Automatic
-audi,Audi,Audi S5,121,2017,66000,260,Petrol,Automatic
-audi,Audi,Audi S6,66,2019,63000,257,Diesel,Automatic
-audi,Audi,Audi SQ5,206,2016,98000,240,Diesel,Automatic
-audi,Audi,Audi SQ7,66,2017,114000,320,Diesel,Automatic
-audi,Audi,Audi SQ8,21,2019,54000,320,Diesel,Automatic
-audi,Audi,Audi TT,449,2013,89000,147,Petrol,Automatic
-audi,Audi,Audi TT RS,36,2021,20000,294,Petrol,Automatic
-audi,Audi,Audi TTS,55,2018,35000,228,Petrol,Automatic
-audi,Audi,Audi e-tron,157,2020,23000,300,Electric,Automatic
-audi,Audi,Audi e-tron GT,30,2022,10000,350,Electric,Automatic
-bentley,Bentley,Bentley Bentayga,50,2022,8000,405,Petrol,Automatic
-bentley,Bentley,Bentley Continental,29,2021,6000,405,Petrol,Automatic
-bentley,Bentley,Bentley Continental GT,32,2021,15000,405,Petrol,Automatic
-bentley,Bentley,Bentley Continental GTC,20,2021,14000,436,Petrol,Automatic
-bentley,Bentley,Bentley Flying Spur,29,2022,10000,404,Petrol,Automatic
-bmw,BMW,BMW 116,569,2012,135000,90,Petrol,Manual
-bmw,BMW,BMW 118,754,2013,120000,105,Petrol,Manual
-bmw,BMW,BMW 120,312,2015,120000,135,Diesel,Automatic
-bmw,BMW,BMW 123,20,2009,209000,150,Diesel,Manual
-bmw,BMW,BMW 135,45,2020,36000,225,Petrol,Automatic
-bmw,BMW,BMW 216,33,2018,107000,85,Diesel,Manual
-bmw,BMW,BMW 218,424,2017,74000,103,Petrol,Automatic
-bmw,BMW,BMW 220,336,2017,74000,140,Petrol,Automatic
-bmw,BMW,BMW 225,64,2019,47000,165,Hybrid,Automatic
-bmw,BMW,BMW 235,26,2016,60000,240,Petrol,Automatic
-bmw,BMW,BMW 316,125,2004,194000,85,Petrol,Manual
-bmw,BMW,BMW 318,685,2010,171000,105,Petrol,Manual
-bmw,BMW,BMW 320,1363,2013,154000,135,Diesel,Automatic
-bmw,BMW,BMW 325,183,2008,210000,160,Petrol,Automatic
-bmw,BMW,BMW 328,24,2014,96000,180,Petrol,Automatic
-bmw,BMW,BMW 330,305,2017,103000,190,Diesel,Automatic
-bmw,BMW,BMW 335,40,2012,142000,225,Petrol,Automatic
-bmw,BMW,BMW 340,30,2022,20000,250,Petrol,Automatic
-bmw,BMW,BMW 420,230,2017,80000,135,Diesel,Automatic
-bmw,BMW,BMW 430,137,2017,64000,185,Petrol,Automatic
-bmw,BMW,BMW 435,51,2015,121000,230,Diesel,Automatic
-bmw,BMW,BMW 440,74,2021,30000,275,Petrol,Automatic
-bmw,BMW,BMW 520,704,2015,149000,140,Diesel,Automatic
-bmw,BMW,BMW 523,86,2007,198000,140,Petrol,Automatic
-bmw,BMW,BMW 525,284,2011,219000,150,Diesel,Automatic
-bmw,BMW,BMW 530,745,2017,135000,190,Diesel,Automatic
-bmw,BMW,BMW 535,106,2013,201000,230,Diesel,Automatic
-bmw,BMW,BMW 540,86,2018,72000,250,Petrol,Automatic
-bmw,BMW,BMW 550,59,2014,144000,294,Diesel,Automatic
-bmw,BMW,BMW 640,41,2014,136000,230,Diesel,Automatic
-bmw,BMW,BMW 650,30,2012,117000,300,Petrol,Automatic
-bmw,BMW,BMW 730,35,2016,116000,195,Diesel,Automatic
-bmw,BMW,BMW 750,25,2017,89000,330,Petrol,Automatic
-bmw,BMW,BMW M2,76,2018,45000,302,Petrol,Automatic
-bmw,BMW,BMW M3,44,2022,16000,375,Petrol,Automatic
-bmw,BMW,BMW M4,127,2019,31000,331,Petrol,Automatic
-bmw,BMW,BMW M5,50,2019,71000,460,Petrol,Automatic
-bmw,BMW,BMW M850,56,2020,31000,390,Petrol,Automatic
-bmw,BMW,BMW X1,912,2016,95000,130,Diesel,Automatic
-bmw,BMW,BMW X2,150,2019,38000,140,Petrol,Automatic
-bmw,BMW,BMW X3,667,2014,123000,140,Diesel,Automatic
-bmw,BMW,BMW X3 M,35,2020,36000,265,Petrol,Automatic
-bmw,BMW,BMW X4,113,2016,93000,190,Diesel,Automatic
-bmw,BMW,BMW X5,336,2015,150000,190,Diesel,Automatic
-bmw,BMW,BMW X5 M,32,2020,42000,390,Petrol,Automatic
-bmw,BMW,BMW X6,79,2016,113000,225,Diesel,Automatic
-bmw,BMW,BMW Z3,100,1999,124000,103,Petrol,Manual
-bmw,BMW,BMW Z4,254,2010,96000,150,Petrol,Manual
-bmw,BMW,BMW i3,233,2019,28000,125,Electric,Automatic
-bmw,BMW,BMW i4,44,2023,4000,250,Electric,Automatic
-bmw,BMW,BMW iX,45,2022,8000,240,Electric,Automatic
-cadillac,Cadillac,Cadillac XT4,38,2022,0,169,Petrol,Automatic
-chevrolet,Chevrolet,Chevrolet Camaro,96,2019,28000,333,Petrol,Automatic
-citroen,Citroen,Citroen Berlingo,426,2019,46000,81,Diesel,Manual
-citroen,Citroen,Citroen C1,129,2017,48000,51,Petrol,Manual
-citroen,Citroen,Citroen C3,305,2020,29000,61,Petrol,Manual
-citroen,Citroen,Citroen C3 Aircross,236,2021,23000,81,Petrol,Manual
-citroen,Citroen,Citroen C4,191,2021,18000,96,Petrol,Automatic
-citroen,Citroen,Citroen C4 Cactus,64,2019,51000,81,Petrol,Manual
-citroen,Citroen,Citroen C5 Aircross,278,2020,35000,132,Petrol,Automatic
-citroen,Citroen,Citroen C5 X,69,2022,0,133,Petrol,Automatic
-citroen,Citroen,Citroen DS3,29,2014,84000,88,Petrol,Manual
-citroen,Citroen,Citroen Grand C4 SpaceTourer,26,2019,139000,96,Diesel,Automatic
-citroen,Citroen,Citroen Jumper,43,2019,67000,103,Diesel,Manual
-citroen,Citroen,Citroen Jumpy,61,2020,66000,90,Diesel,Manual
-citroen,Citroen,Citroen Spacetourer,43,2021,38000,130,Diesel,Automatic
-dacia,Dacia,Dacia Dokker,129,2018,57000,75,Petrol,Manual
-dacia,Dacia,Dacia Duster,774,2019,40000,92,Petrol,Manual
-dacia,Dacia,Dacia Jogger,140,2023,0,81,Petrol,Manual
-dacia,Dacia,Dacia Lodgy,99,2018,60000,79,Petrol,Manual
-dacia,Dacia,Dacia Logan,175,2018,66000,66,Petrol,Manual
-dacia,Dacia,Dacia Sandero,654,2019,28000,66,Petrol,Manual
-dacia,Dacia,Dacia Spring,60,2022,0,33,Electric,Automatic
-daihatsu,Daihatsu,Daihatsu Sirion,20,2006,135000,64,Petrol,Manual
-dodge,Dodge,Dodge Challenger,97,2022,6000,277,Petrol,Automatic
-dodge,Dodge,Dodge Durango,22,2019,59000,246,Petrol,Automatic
-dodge,Dodge,Dodge RAM,237,2020,38000,295,LPG,Automatic
-ferrari,Ferrari,Ferrari 488,45,2018,15000,493,Petrol,Automatic
-ferrari,Ferrari,Ferrari F430,20,2007,42000,360,Petrol,Automatic
-ferrari,Ferrari,Ferrari Portofino,20,2020,7000,441,Petrol,Automatic
-ferrari,Ferrari,Ferrari Roma,32,2022,6000,456,Petrol,Automatic
-fiat,Fiat,Fiat 124 Spider,50,2018,31000,103,Petrol,Manual
-fiat,Fiat,Fiat 500,1136,2020,20000,51,Petrol,Manual
-fiat,Fiat,Fiat 500C,520,2020,21000,51,Petrol,Manual
-fiat,Fiat,Fiat 500X,155,2020,20000,96,Petrol,Manual
-fiat,Fiat,Fiat 500e,82,2022,0,87,Electric,Automatic
-fiat,Fiat,Fiat Doblo,120,2021,28000,75,Diesel,Manual
-fiat,Fiat,Fiat Ducato,94,2018,88000,103,Diesel,Manual
-fiat,Fiat,Fiat Grande Punto,52,2009,153000,57,Petrol,Manual
-fiat,Fiat,Fiat Panda,212,2018,50000,51,Petrol,Manual
-fiat,Fiat,Fiat Talento,34,2019,78000,92,Diesel,Manual
-fiat,Fiat,Fiat Tipo,364,2021,26000,74,Petrol,Manual
-ford,Ford,Ford B-Max,170,2015,69000,74,Petrol,Manual
-ford,Ford,Ford C-Max,326,2015,89000,92,Petrol,Manual
-ford,Ford,Ford EcoSport,611,2019,31000,92,Petrol,Manual
-ford,Ford,Ford Edge,216,2018,61000,154,Diesel,Automatic
-ford,Ford,Ford Explorer,22,2021,11000,336,Hybrid,Automatic
-ford,Ford,Ford Fiesta,1977,2017,65000,70,Petrol,Manual
-ford,Ford,Ford Focus,2829,2018,74000,92,Petrol,Manual
-ford,Ford,Ford Focus C-Max,22,2005,198000,82,Petrol,Manual
-ford,Ford,Ford Fusion,50,2006,137000,59,Petrol,Manual
-ford,Ford,Ford Galaxy,124,2017,97000,119,Diesel,Automatic
-ford,Ford,Ford Grand C-Max,110,2015,104000,110,Petrol,Manual
-ford,Ford,Ford Grand Tourneo,25,2022,3000,88,Diesel,Manual
-ford,Ford,Ford Ka/Ka+,167,2014,84000,51,Petrol,Manual
-ford,Ford,Ford Kuga,1695,2019,50000,110,Petrol,Manual
-ford,Ford,Ford Mondeo,727,2017,103000,118,Diesel,Automatic
-ford,Ford,Ford Mustang,451,2019,30000,330,Petrol,Automatic
-ford,Ford,Ford Mustang Mach-E,128,2022,5000,216,Electric,Automatic
-ford,Ford,Ford Puma,535,2021,12000,92,Petrol,Manual
-ford,Ford,Ford Ranger,415,2020,43000,151,Diesel,Automatic
-ford,Ford,Ford S-Max,564,2017,104000,132,Diesel,Automatic
-ford,Ford,Ford Tourneo Connect,70,2017,87000,88,Diesel,Manual
-ford,Ford,Ford Tourneo Courier,55,2017,60000,74,Petrol,Manual
-ford,Ford,Ford Tourneo Custom,279,2021,11000,114,Diesel,Manual
-ford,Ford,Ford Transit,400,2015,130000,92,Diesel,Manual
-ford,Ford,Ford Transit Connect,56,2017,88000,74,Diesel,Manual
-ford,Ford,Ford Transit Custom,408,2019,65000,96,Diesel,Manual
-honda,Honda,Honda CR-V,157,2019,39000,114,Petrol,Automatic
-honda,Honda,Honda Civic,148,2019,39000,134,Petrol,Manual
-honda,Honda,Honda HR-V,57,2018,48000,96,Petrol,Manual
-honda,Honda,Honda Jazz,96,2019,23000,75,Petrol,Automatic
-honda,Honda,Honda e,26,2021,7000,113,Electric,Automatic
-hyundai,Hyundai,Hyundai BAYON,53,2022,4000,74,Petrol,Manual
-hyundai,Hyundai,Hyundai IONIQ,132,2019,33000,88,Hybrid,Automatic
-hyundai,Hyundai,Hyundai IONIQ 5,69,2022,6000,173,Electric,Automatic
-hyundai,Hyundai,Hyundai IONIQ 6,23,2023,4000,168,Electric,Automatic
-hyundai,Hyundai,Hyundai KONA,601,2021,25000,104,Petrol,Automatic
-hyundai,Hyundai,Hyundai SANTA FE,124,2019,67000,147,Diesel,Automatic
-hyundai,Hyundai,Hyundai STARIA,26,2023,1000,130,Diesel,Automatic
-hyundai,Hyundai,Hyundai TUCSON,994,2019,46000,130,Petrol,Automatic
-hyundai,Hyundai,Hyundai i10,537,2018,39000,49,Petrol,Manual
-hyundai,Hyundai,Hyundai i20,562,2018,46000,63,Petrol,Manual
-hyundai,Hyundai,Hyundai i30,1196,2019,46000,88,Petrol,Manual
-hyundai,Hyundai,Hyundai i40,87,2016,92000,100,Diesel,Manual
-hyundai,Hyundai,Hyundai iX20,149,2016,62000,92,Petrol,Manual
-hyundai,Hyundai,Hyundai iX35,150,2014,104000,99,Petrol,Manual
-isuzu,Isuzu,Isuzu D-Max,64,2022,2000,120,Diesel,Automatic
-jaguar,Jaguar,Jaguar E-Pace,279,2019,44000,132,Diesel,Automatic
-jaguar,Jaguar,Jaguar F-Pace,303,2019,54000,184,Diesel,Automatic
-jaguar,Jaguar,Jaguar F-Type,129,2021,7000,280,Petrol,Automatic
-jaguar,Jaguar,Jaguar I-Pace,60,2021,10000,294,Electric,Automatic
-jaguar,Jaguar,Jaguar XE,101,2020,41000,184,Petrol,Automatic
-jaguar,Jaguar,Jaguar XF,80,2019,53000,150,Diesel,Automatic
-jeep,Jeep,Jeep Compass,356,2021,15000,125,Petrol,Automatic
-jeep,Jeep,Jeep Gladiator,38,2022,0,194,Diesel,Automatic
-jeep,Jeep,Jeep Grand Cherokee,154,2018,70000,184,Diesel,Automatic
-jeep,Jeep,Jeep Renegade,316,2022,0,96,Petrol,Automatic
-jeep,Jeep,Jeep Wrangler,127,2020,16000,200,Hybrid,Automatic
-kia,Kia,Kia Ceed / cee'd,443,2019,34000,103,Petrol,Manual
-kia,Kia,Kia Ceed SW / cee'd SW,287,2021,29000,103,Petrol,Manual
-kia,Kia,Kia EV6,50,2022,4000,239,Electric,Automatic
-kia,Kia,Kia Niro,210,2020,23000,104,Hybrid,Automatic
-kia,Kia,Kia Optima,41,2017,77000,120,Diesel,Automatic
-kia,Kia,Kia Picanto,330,2018,32000,62,Petrol,Manual
-kia,Kia,Kia ProCeed / pro_cee'd,145,2020,35000,150,Petrol,Automatic
-kia,Kia,Kia Rio,244,2019,26000,73,Petrol,Manual
-kia,Kia,Kia Sorento,167,2019,68000,147,Diesel,Automatic
-kia,Kia,Kia Soul,50,2020,23000,150,Electric,Automatic
-kia,Kia,Kia Sportage,925,2019,49000,130,Petrol,Automatic
-kia,Kia,Kia Stinger,56,2019,36000,269,Petrol,Automatic
-kia,Kia,Kia Stonic,252,2020,25000,74,Petrol,Manual
-kia,Kia,Kia Venga,81,2017,51000,92,Petrol,Manual
-kia,Kia,Kia XCeed,337,2022,12000,118,Petrol,Automatic
-lada,Lada,Lada Niva,45,2022,0,61,Petrol,Manual
-lamborghini,Lamborghini,Lamborghini Huracan,37,2019,20000,470,Petrol,Automatic
-lamborghini,Lamborghini,Lamborghini Urus,34,2020,32000,478,Petrol,Automatic
-land-rover,Land Rover,Land Rover Defender,201,2023,5000,221,Diesel,Automatic
-land-rover,Land Rover,Land Rover Discovery,170,2019,68000,190,Diesel,Automatic
-land-rover,Land Rover,Land Rover Discovery Sport,400,2019,48000,132,Diesel,Automatic
-land-rover,Land Rover,Land Rover Range Rover,125,2019,36000,250,Diesel,Automatic
-land-rover,Land Rover,Land Rover Range Rover Evoque,613,2019,42000,132,Diesel,Automatic
-land-rover,Land Rover,Land Rover Range Rover Sport,311,2019,70000,225,Diesel,Automatic
-land-rover,Land Rover,Land Rover Range Rover Velar,313,2019,44000,221,Diesel,Automatic
-maserati,Maserati,Maserati Ghibli,106,2019,38000,257,Petrol,Automatic
-maserati,Maserati,Maserati GranTurismo,24,2019,9000,338,Petrol,Automatic
-maserati,Maserati,Maserati Grecale,26,2022,8000,221,Petrol,Automatic
-maserati,Maserati,Maserati Levante,143,2020,28000,257,Petrol,Automatic
-mazda,Mazda,Mazda 2,361,2022,8000,66,Petrol,Manual
-mazda,Mazda,Mazda 3,344,2019,39000,90,Petrol,Manual
-mazda,Mazda,Mazda 6,320,2019,57000,135,Petrol,Automatic
-mazda,Mazda,Mazda CX-3,313,2019,47000,89,Petrol,Manual
-mazda,Mazda,Mazda CX-30,201,2022,14000,110,Petrol,Manual
-mazda,Mazda,Mazda CX-5,834,2019,49000,129,Petrol,Automatic
-mazda,Mazda,Mazda CX-60,114,2023,3000,147,Hybrid,Automatic
-mazda,Mazda,Mazda MX-30,74,2021,5000,107,Electric,Automatic
-mazda,Mazda,Mazda MX-5,267,2019,15000,118,Petrol,Manual
-mercedes-benz,Mercedes-Benz,Mercedes-Benz A 140,25,2002,132000,60,Petrol,Manual
-mercedes-benz,Mercedes-Benz,Mercedes-Benz A 150,150,2006,132000,70,Petrol,Manual
-mercedes-benz,Mercedes-Benz,Mercedes-Benz A 160,134,2010,108000,70,Petrol,Manual
-mercedes-benz,Mercedes-Benz,Mercedes-Benz A 170,103,2005,150000,85,Petrol,Manual
-mercedes-benz,Mercedes-Benz,Mercedes-Benz A 180,598,2014,90000,90,Petrol,Manual
-mercedes-benz,Mercedes-Benz,Mercedes-Benz A 200,353,2018,63000,120,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz A 220,79,2019,41000,140,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz A 250,182,2020,32000,160,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz A 35 AMG,78,2020,30000,225,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz A 45 AMG,65,2017,55000,280,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz AMG GT,163,2019,21000,410,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz B 170,68,2008,135000,85,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz B 180,464,2014,86000,90,Petrol,Manual
-mercedes-benz,Mercedes-Benz,Mercedes-Benz B 200,301,2013,86000,110,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz B 220,39,2019,28000,140,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz B 250,52,2019,29000,155,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz C 180,951,2011,114000,115,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz C 200,869,2014,126000,120,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz C 220,961,2015,156000,125,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz C 250,249,2015,120000,150,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz C 300,293,2020,37000,190,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz C 320,27,2008,251000,165,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz C 350,44,2010,228000,170,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz C 400,71,2017,73000,245,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz C 43 AMG,117,2018,64000,270,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz C 63 AMG,171,2017,63000,375,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz CLA 180,152,2017,69000,90,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz CLA 200,228,2018,61000,115,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz CLA 220,115,2017,96000,130,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz CLA 250,122,2019,39000,155,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz CLA 45 AMG,58,2018,65000,280,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz CLK 200,149,2005,167000,120,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz CLK 320,34,2003,147000,160,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz CLS 350,103,2013,165000,195,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz Citan,84,2015,100000,66,Diesel,Manual
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 200,542,2014,107000,135,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 220,723,2016,125000,143,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 240,26,2003,182000,130,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 250,174,2013,134000,150,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 270,21,2002,318000,130,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 280,56,2006,280000,140,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 300,217,2019,59000,180,Diesel Hybrid,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 320,81,2005,280000,165,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 350,406,2012,170000,190,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 400,102,2018,62000,245,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 450,29,2020,31000,270,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 53 AMG,47,2019,50000,320,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz E 63 AMG,62,2018,61000,450,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz EQA 250,26,2022,9000,140,Electric,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz EQC 400,70,2021,17000,300,Electric,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz EQS,32,2023,5000,400,Electric,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz G 500,20,2018,47000,310,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz G 63 AMG,75,2021,25000,430,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLA 180,47,2017,58000,90,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLA 200,131,2016,49000,115,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLA 220,30,2015,91000,125,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLA 250,58,2018,59000,155,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLB 200,28,2022,12000,120,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLB 250,23,2020,19000,165,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 200,47,2022,14000,145,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 220,185,2018,73000,125,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 250,209,2017,88000,150,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 300,143,2020,30000,180,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 350,44,2018,87000,190,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 43 AMG,49,2018,56000,270,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 63 AMG,28,2019,47000,375,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLE 350,153,2017,87000,190,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLE 400,38,2023,11000,243,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLE 63 AMG,46,2017,75000,430,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLK 220,80,2012,165000,125,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz GLK 350,25,2010,197000,170,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz ML 320,58,2006,232000,165,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz ML 350,106,2013,176000,190,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz S 350,63,2014,168000,190,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz S 500,92,2014,110000,335,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz S 63 AMG,35,2016,80000,430,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz SL 320,37,1996,79000,170,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz SL 350,50,2005,90000,180,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz SL 500,23,2002,95000,225,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz SL 63 AMG,21,2022,4000,430,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz SLK 200,319,2006,120000,120,Petrol,Manual
-mercedes-benz,Mercedes-Benz,Mercedes-Benz SLK 230,44,1998,119000,142,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz SLS,27,2012,20000,420,Petrol,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz Sprinter,406,2014,204000,110,Diesel,Manual
-mercedes-benz,Mercedes-Benz,Mercedes-Benz T-Class,25,2023,9000,85,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz V 220,85,2019,50000,120,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz V 250,255,2018,80000,140,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz V 300,117,2021,26000,174,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz Viano,70,2009,223000,150,Diesel,Automatic
-mercedes-benz,Mercedes-Benz,Mercedes-Benz Vito,469,2016,140000,100,Diesel,Manual
-mini,MINI,MINI Cooper,547,2019,34000,100,Petrol,Manual
-mini,MINI,MINI Cooper Cabrio,165,2019,32000,100,Petrol,Automatic
-mini,MINI,MINI Cooper Clubman,88,2019,37000,100,Petrol,Automatic
-mini,MINI,MINI Cooper Countryman,66,2020,31000,100,Petrol,Automatic
-mini,MINI,MINI Cooper D,31,2018,64000,85,Diesel,Manual
-mini,MINI,MINI Cooper D Clubman,26,2019,36000,110,Diesel,Automatic
-mini,MINI,MINI Cooper S,302,2019,42000,141,Petrol,Automatic
-mini,MINI,MINI Cooper S Cabrio,147,2020,31000,141,Petrol,Automatic
-mini,MINI,MINI Cooper S Clubman,66,2019,39000,141,Petrol,Automatic
-mini,MINI,MINI Cooper S Countryman,84,2019,53000,140,Petrol,Automatic
-mini,MINI,MINI Cooper SD,22,2013,246000,105,Diesel,Manual
-mini,MINI,MINI Cooper SE,96,2021,12000,135,Electric,Automatic
-mini,MINI,MINI Cooper SE Countryman,81,2019,42000,165,Hybrid,Automatic
-mini,MINI,MINI John Cooper Works,113,2019,35000,170,Petrol,Automatic
-mini,MINI,MINI John Cooper Works Cabrio,39,2020,23000,170,Petrol,Automatic
-mini,MINI,MINI John Cooper Works Clubman,26,2019,34000,225,Petrol,Automatic
-mini,MINI,MINI John Cooper Works Countryman,22,2020,27000,225,Petrol,Automatic
-mini,MINI,MINI One,445,2019,46000,75,Petrol,Manual
-mini,MINI,MINI One Cabrio,53,2019,36000,75,Petrol,Manual
-mini,MINI,MINI One Clubman,55,2018,42000,75,Petrol,Manual
-mini,MINI,MINI One Countryman,32,2020,30000,75,Petrol,Manual
-mitsubishi,Mitsubishi,Mitsubishi ASX,82,2023,4000,105,Petrol,Automatic
-mitsubishi,Mitsubishi,Mitsubishi Eclipse Cross,178,2022,5000,120,Hybrid,Automatic
-mitsubishi,Mitsubishi,Mitsubishi Outlander,118,2019,50000,104,Hybrid,Automatic
-mitsubishi,Mitsubishi,Mitsubishi Space Star,187,2021,15000,52,Petrol,Manual
-nissan,Nissan,Nissan Juke,287,2021,18000,85,Petrol,Manual
-nissan,Nissan,Nissan Leaf,110,2020,20000,110,Electric,Automatic
-nissan,Nissan,Nissan Micra,350,2022,7000,68,Petrol,Manual
-nissan,Nissan,Nissan Navara,56,2018,69000,140,Diesel,Automatic
-nissan,Nissan,Nissan Note,28,2014,91000,65,Petrol,Manual
-nissan,Nissan,Nissan Primastar,20,2023,1000,110,Diesel,Automatic
-nissan,Nissan,Nissan Pulsar,31,2017,73000,85,Petrol,Manual
-nissan,Nissan,Nissan Qashqai,1071,2020,28000,103,Petrol,Manual
-nissan,Nissan,Nissan Townstar,99,2023,0,96,Petrol,Manual
-nissan,Nissan,Nissan X-Trail,187,2019,47000,120,Diesel,Automatic
-opel,Opel,Opel Adam,651,2016,60000,64,Petrol,Manual
-opel,Opel,Opel Agila,29,2009,90000,63,Petrol,Manual
-opel,Opel,Opel Astra,3269,2017,91000,92,Petrol,Manual
-opel,Opel,Opel Cascada,126,2016,63000,103,Petrol,Manual
-opel,Opel,Opel Combo,126,2019,44000,81,Diesel,Manual
-opel,Opel,Opel Combo Life,101,2022,5000,96,Petrol,Manual
-opel,Opel,Opel Corsa,3115,2017,51000,66,Petrol,Manual
-opel,Opel,Opel Corsa-e,62,2021,10000,100,Electric,Automatic
-opel,Opel,Opel Crossland,371,2022,10000,96,Petrol,Manual
-opel,Opel,Opel Crossland X,602,2019,28000,96,Petrol,Manual
-opel,Opel,Opel Grandland,221,2022,9000,96,Petrol,Automatic
-opel,Opel,Opel Grandland X,709,2019,42000,96,Petrol,Automatic
-opel,Opel,Opel Insignia,1733,2018,86000,125,Diesel,Automatic
-opel,Opel,Opel Karl,100,2017,42000,55,Petrol,Manual
-opel,Opel,Opel Meriva,577,2010,114000,77,Petrol,Manual
-opel,Opel,Opel Mokka,797,2021,17000,96,Petrol,Manual
-opel,Opel,Opel Mokka X,404,2018,52000,103,Petrol,Manual
-opel,Opel,Opel Mokka-E,46,2022,0,100,Electric,Automatic
-opel,Opel,Opel Movano,57,2021,39000,103,Diesel,Manual
-opel,Opel,Opel Tigra,92,2005,138000,66,Petrol,Manual
-opel,Opel,Opel Vectra,52,2004,213000,109,Petrol,Manual
-opel,Opel,Opel Vivaro,201,2017,97000,88,Diesel,Manual
-opel,Opel,Opel Zafira,521,2012,146000,100,Petrol,Manual
-opel,Opel,Opel Zafira Life,72,2020,31000,130,Diesel,Automatic
-opel,Opel,Opel Zafira Tourer,123,2015,117000,103,Diesel,Manual
-peugeot,Peugeot,Peugeot 108,85,2019,27000,53,Petrol,Manual
-peugeot,Peugeot,Peugeot 2008,537,2019,36000,96,Petrol,Manual
-peugeot,Peugeot,Peugeot 206,88,2006,140000,55,Petrol,Manual
-peugeot,Peugeot,Peugeot 207,272,2009,124000,88,Petrol,Manual
-peugeot,Peugeot,Peugeot 208,488,2021,21000,74,Petrol,Manual
-peugeot,Peugeot,Peugeot 3008,635,2019,40000,96,Petrol,Automatic
-peugeot,Peugeot,Peugeot 307,20,2004,169000,100,Petrol,Manual
-peugeot,Peugeot,Peugeot 308,610,2019,50000,96,Petrol,Manual
-peugeot,Peugeot,Peugeot 408,27,2023,2000,165,Hybrid,Automatic
-peugeot,Peugeot,Peugeot 5008,183,2019,55000,96,Diesel,Automatic
-peugeot,Peugeot,Peugeot 508,241,2021,42000,132,Diesel,Automatic
-peugeot,Peugeot,Peugeot Boxer,83,2021,58000,103,Diesel,Manual
-peugeot,Peugeot,Peugeot Expert,20,2018,95000,90,Diesel,Manual
-peugeot,Peugeot,Peugeot Partner,38,2018,73000,73,Diesel,Manual
-peugeot,Peugeot,Peugeot Rifter,111,2019,33000,96,Diesel,Manual
-peugeot,Peugeot,Peugeot Traveller,28,2019,66000,130,Diesel,Automatic
-porsche,Porsche,Porsche 718,38,2017,20000,220,Petrol,Automatic
-porsche,Porsche,Porsche 911,211,2017,37000,331,Petrol,Automatic
-porsche,Porsche,Porsche 991,321,2017,36000,331,Petrol,Automatic
-porsche,Porsche,Porsche 992,184,2022,9000,353,Petrol,Automatic
-porsche,Porsche,Porsche 997,70,2008,77000,261,Petrol,Automatic
-porsche,Porsche,Porsche Boxster,135,2017,39000,228,Petrol,Automatic
-porsche,Porsche,Porsche Cayenne,657,2017,97000,283,Petrol,Automatic
-porsche,Porsche,Porsche Cayman,65,2018,26000,257,Petrol,Automatic
-porsche,Porsche,Porsche Macan,512,2017,71000,250,Petrol,Automatic
-porsche,Porsche,Porsche Panamera,279,2018,65000,338,Petrol,Automatic
-porsche,Porsche,Porsche Taycan,118,2021,15000,420,Electric,Automatic
-renault,Renault,Renault Arkana,119,2022,5000,105,Petrol,Automatic
-renault,Renault,Renault Austral,60,2023,3000,116,Petrol,Automatic
-renault,Renault,Renault Captur,756,2021,21000,87,Petrol,Manual
-renault,Renault,Renault Clio,1003,2019,36000,67,Petrol,Manual
-renault,Renault,Renault Espace,43,2019,85000,118,Diesel,Automatic
-renault,Renault,Renault Grand Scenic,119,2018,59000,103,Petrol,Manual
-renault,Renault,Renault Kadjar,540,2019,39000,103,Petrol,Manual
-renault,Renault,Renault Kangoo,194,2017,68000,75,Diesel,Manual
-renault,Renault,Renault Koleos,111,2019,56000,130,Diesel,Automatic
-renault,Renault,Renault Master,71,2023,0,100,Diesel,Manual
-renault,Renault,Renault Megane,730,2017,64000,97,Petrol,Manual
-renault,Renault,Renault Modus,25,2006,130000,55,Petrol,Manual
-renault,Renault,Renault Scenic,218,2017,70000,97,Petrol,Manual
-renault,Renault,Renault Talisman,192,2019,50000,118,Petrol,Automatic
-renault,Renault,Renault Trafic,158,2019,68000,92,Diesel,Manual
-renault,Renault,Renault Twingo,444,2017,52000,53,Petrol,Manual
-renault,Renault,Renault ZOE,395,2019,28000,80,Electric,Automatic
-saab,Saab,Saab 9-3,31,2005,162000,110,Petrol,Manual
-seat,SEAT,SEAT Alhambra,391,2019,80000,110,Diesel,Automatic
-seat,SEAT,SEAT Arona,1586,2021,15000,81,Petrol,Manual
-seat,SEAT,SEAT Ateca,1541,2020,32000,110,Petrol,Automatic
-seat,SEAT,SEAT Ibiza,1430,2019,38000,70,Petrol,Manual
-seat,SEAT,SEAT Leon,3143,2019,52000,110,Petrol,Automatic
-seat,SEAT,SEAT Mii,189,2017,49000,44,Petrol,Manual
-seat,SEAT,SEAT Tarraco,366,2020,35000,110,Petrol,Automatic
-skoda,Skoda,Skoda Citigo,260,2016,56000,44,Petrol,Manual
-skoda,Skoda,Skoda Enyaq,143,2022,9000,150,Electric,Automatic
-skoda,Skoda,Skoda Fabia,1894,2018,40000,70,Petrol,Manual
-skoda,Skoda,Skoda Kamiq,802,2022,5000,81,Petrol,Manual
-skoda,Skoda,Skoda Karoq,924,2020,36000,110,Petrol,Automatic
-skoda,Skoda,Skoda Kodiaq,973,2019,60000,140,Diesel,Automatic
-skoda,Skoda,Skoda Octavia,2807,2018,80000,110,Diesel,Automatic
-skoda,Skoda,Skoda Rapid/Spaceback,292,2016,82000,77,Petrol,Manual
-skoda,Skoda,Skoda Roomster,70,2012,102000,63,Petrol,Manual
-skoda,Skoda,Skoda Scala,567,2021,16000,85,Petrol,Manual
-skoda,Skoda,Skoda Superb,1185,2019,77000,140,Diesel,Automatic
-skoda,Skoda,Skoda Yeti,215,2015,93000,81,Petrol,Manual
-smart,smart,smart forFour,212,2019,30000,60,Petrol,Automatic
-smart,smart,smart forTwo,893,2017,47000,52,Petrol,Automatic
-ssangyong,SsangYong,SsangYong Korando,51,2022,4000,120,Petrol,Automatic
-ssangyong,SsangYong,SsangYong MUSSO,25,2023,0,149,Diesel,Automatic
-ssangyong,SsangYong,SsangYong REXTON,25,2022,20000,149,Diesel,Automatic
-ssangyong,SsangYong,SsangYong Tivoli,41,2022,4000,120,Petrol,Manual
-toyota,Toyota,Toyota Auris,203,2016,74000,85,Hybrid,Automatic
-toyota,Toyota,Toyota Avensis,72,2016,173000,108,Petrol,Manual
-toyota,Toyota,Toyota Aygo,380,2020,21000,53,Petrol,Manual
-toyota,Toyota,Toyota Aygo X,137,2022,4000,53,Petrol,Manual
-toyota,Toyota,Toyota C-HR,846,2022,15000,90,Hybrid,Automatic
-toyota,Toyota,Toyota Corolla,768,2021,14000,103,Hybrid,Automatic
-toyota,Toyota,Toyota Corolla Cross,24,2022,1000,145,Hybrid,Automatic
-toyota,Toyota,Toyota Hilux,64,2022,1000,150,Diesel,Automatic
-toyota,Toyota,Toyota Land Cruiser,79,2022,0,150,Diesel,Automatic
-toyota,Toyota,Toyota Prius,32,2019,44000,90,Hybrid,Automatic
-toyota,Toyota,Toyota Proace,237,2021,18000,106,Diesel,Automatic
-toyota,Toyota,Toyota RAV 4,410,2020,34000,160,Hybrid,Automatic
-toyota,Toyota,Toyota Supra,34,2022,4000,250,Petrol,Automatic
-toyota,Toyota,Toyota Yaris,1216,2021,15000,82,Hybrid,Automatic
-toyota,Toyota,Toyota Yaris Cross,198,2023,0,85,Hybrid,Automatic
-toyota,Toyota,Toyota bZ4X,39,2023,2000,150,Electric,Automatic
-volkswagen,Volkswagen,Volkswagen Amarok,62,2019,62000,171,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen Arteon,165,2021,37000,147,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen Beetle,265,2015,74000,81,Petrol,Manual
-volkswagen,Volkswagen,Volkswagen CC,68,2014,140000,125,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen Caddy,1185,2017,83000,75,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen Crafter,136,2017,130000,103,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen Eos,111,2008,134000,110,Petrol,Manual
-volkswagen,Volkswagen,Volkswagen Fox,113,2007,129000,40,Petrol,Manual
-volkswagen,Volkswagen,Volkswagen Golf,5636,2014,110000,90,Petrol,Manual
-volkswagen,Volkswagen,Volkswagen Golf Cabriolet,75,2012,105000,85,Petrol,Manual
-volkswagen,Volkswagen,Volkswagen Golf GTE,27,2021,20000,180,Hybrid,Automatic
-volkswagen,Volkswagen,Volkswagen Golf GTI,298,2016,78000,169,Petrol,Automatic
-volkswagen,Volkswagen,Volkswagen Golf Plus,412,2009,128000,77,Petrol,Manual
-volkswagen,Volkswagen,Volkswagen Golf R,23,2023,2000,235,Petrol,Automatic
-volkswagen,Volkswagen,Volkswagen Golf Sportsvan,464,2016,62000,92,Petrol,Manual
-volkswagen,Volkswagen,Volkswagen Golf Variant,667,2016,114000,96,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen ID. Buzz,43,2022,2000,150,Electric,Automatic
-volkswagen,Volkswagen,Volkswagen ID.3,102,2021,19000,150,Electric,Automatic
-volkswagen,Volkswagen,Volkswagen ID.4,47,2021,11000,150,Electric,Automatic
-volkswagen,Volkswagen,Volkswagen ID.5,38,2022,6000,150,Electric,Automatic
-volkswagen,Volkswagen,Volkswagen Lupo,61,2002,162000,37,Petrol,Manual
-volkswagen,Volkswagen,Volkswagen New Beetle,72,2005,143000,75,Petrol,Manual
-volkswagen,Volkswagen,Volkswagen Passat,335,2014,130000,110,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen Passat Alltrack,50,2017,77000,140,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen Passat CC,57,2009,200000,118,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen Passat Variant,1523,2015,139000,110,Diesel,Automatic
+alfa-romeo,Alfa Romeo,Alfa Romeo Giulia,102,2022,3000,206,Petrol,Automatic
+alfa-romeo,Alfa Romeo,Alfa Romeo Stelvio,238,2020,25000,206,Petrol,Automatic
+alfa-romeo,Alfa Romeo,Alfa Romeo Tonale,116,2022,0,115,Hybrid,Automatic
+aston-martin,Aston Martin,Aston Martin DB11,23,2021,9000,375,Petrol,Automatic
+aston-martin,Aston Martin,Aston Martin DBX,23,2022,5000,405,Petrol,Automatic
+aston-martin,Aston Martin,Aston Martin V8,29,2020,10000,375,Petrol,Automatic
+audi,Audi,Audi A1,794,2018,46000,81,Petrol,Manual
+audi,Audi,Audi A3,2009,2016,87000,110,Petrol,Manual
+audi,Audi,Audi A4,1814,2016,116000,125,Diesel,Automatic
+audi,Audi,Audi A4 allroad,61,2018,93000,180,Diesel,Automatic
+audi,Audi,Audi A5,842,2017,88000,140,Diesel,Automatic
+audi,Audi,Audi A6,1689,2016,130000,170,Diesel,Automatic
+audi,Audi,Audi A6 allroad,71,2018,86000,210,Diesel,Automatic
+audi,Audi,Audi A7,113,2016,113000,235,Diesel,Automatic
+audi,Audi,Audi A8,48,2015,110000,210,Diesel,Automatic
+audi,Audi,Audi Q2,357,2019,30000,110,Petrol,Automatic
+audi,Audi,Audi Q3,620,2019,45000,110,Petrol,Automatic
+audi,Audi,Audi Q4 e-tron,42,2022,8000,150,Electric,Automatic
+audi,Audi,Audi Q5,565,2018,82000,176,Diesel,Automatic
+audi,Audi,Audi Q7,263,2016,132000,200,Diesel,Automatic
+audi,Audi,Audi Q8,66,2022,19000,210,Diesel,Automatic
+audi,Audi,Audi R8,50,2016,36000,449,Petrol,Automatic
+audi,Audi,Audi RS Q3,25,2021,14000,294,Petrol,Automatic
+audi,Audi,Audi RS Q8,29,2022,13000,441,Petrol,Automatic
+audi,Audi,Audi RS3,110,2019,29000,294,Petrol,Automatic
+audi,Audi,Audi RS4,25,2019,57000,331,Petrol,Automatic
+audi,Audi,Audi RS5,56,2019,36000,331,Petrol,Automatic
+audi,Audi,Audi RS6,77,2018,44000,441,Petrol,Automatic
+audi,Audi,Audi S3,120,2019,42000,228,Petrol,Automatic
+audi,Audi,Audi S4,21,2018,64000,260,Petrol,Automatic
+audi,Audi,Audi S5,103,2018,54000,260,Petrol,Automatic
+audi,Audi,Audi S6,67,2019,62000,257,Diesel,Automatic
+audi,Audi,Audi S8,20,2017,74000,445,Petrol,Automatic
+audi,Audi,Audi SQ5,215,2016,92000,240,Diesel,Automatic
+audi,Audi,Audi SQ7,71,2017,108000,320,Diesel,Automatic
+audi,Audi,Audi TT,226,2016,71000,147,Petrol,Automatic
+audi,Audi,Audi TT RS,30,2022,10000,294,Petrol,Automatic
+audi,Audi,Audi TTS,39,2019,24000,228,Petrol,Automatic
+audi,Audi,Audi e-tron,156,2020,23000,300,Electric,Automatic
+audi,Audi,Audi e-tron GT,29,2022,10000,350,Electric,Automatic
+bentley,Bentley,Bentley Bentayga,46,2022,7000,404,Petrol,Automatic
+bentley,Bentley,Bentley Continental,27,2021,5000,405,Petrol,Automatic
+bentley,Bentley,Bentley Continental GT,35,2021,11000,405,Petrol,Automatic
+bentley,Bentley,Bentley Flying Spur,25,2022,10000,405,Petrol,Automatic
+bmw,BMW,BMW 116,484,2011,138000,90,Petrol,Manual
+bmw,BMW,BMW 118,600,2012,125000,105,Petrol,Manual
+bmw,BMW,BMW 120,220,2015,108000,135,Diesel,Automatic
+bmw,BMW,BMW 135,28,2021,18000,225,Petrol,Automatic
+bmw,BMW,BMW 216,23,2020,107000,85,Diesel,Manual
+bmw,BMW,BMW 218,380,2016,76000,100,Petrol,Automatic
+bmw,BMW,BMW 220,280,2017,71000,140,Petrol,Automatic
+bmw,BMW,BMW 225,56,2019,46000,165,Hybrid,Automatic
+bmw,BMW,BMW 235,21,2016,59000,240,Petrol,Automatic
+bmw,BMW,BMW 316,85,2003,202000,85,Petrol,Manual
+bmw,BMW,BMW 318,503,2009,174000,105,Petrol,Manual
+bmw,BMW,BMW 320,1168,2014,154000,135,Diesel,Automatic
+bmw,BMW,BMW 325,111,2007,223000,160,Petrol,Automatic
+bmw,BMW,BMW 330,235,2018,80000,190,Diesel,Automatic
+bmw,BMW,BMW 335,29,2015,144000,230,Diesel,Automatic
+bmw,BMW,BMW 340,25,2022,18000,250,Petrol,Automatic
+bmw,BMW,BMW 420,181,2017,85000,135,Diesel,Automatic
+bmw,BMW,BMW 430,130,2017,68000,188,Petrol,Automatic
+bmw,BMW,BMW 435,46,2016,116000,230,Diesel,Automatic
+bmw,BMW,BMW 440,78,2021,28000,275,Petrol,Automatic
+bmw,BMW,BMW 520,603,2015,145000,140,Diesel,Automatic
+bmw,BMW,BMW 523,36,2008,200000,140,Petrol,Automatic
+bmw,BMW,BMW 525,234,2011,225000,150,Diesel,Automatic
+bmw,BMW,BMW 530,713,2017,130000,190,Diesel,Automatic
+bmw,BMW,BMW 535,85,2013,195000,230,Diesel,Automatic
+bmw,BMW,BMW 540,86,2018,66000,250,Petrol,Automatic
+bmw,BMW,BMW 550,56,2014,132000,294,Diesel,Automatic
+bmw,BMW,BMW 640,43,2014,136000,230,Diesel,Automatic
+bmw,BMW,BMW 650,26,2012,118000,330,Petrol,Automatic
+bmw,BMW,BMW 730,36,2016,108000,195,Diesel,Automatic
+bmw,BMW,BMW 750,24,2017,86000,330,Petrol,Automatic
+bmw,BMW,BMW M2,64,2019,50000,302,Petrol,Automatic
+bmw,BMW,BMW M3,35,2021,21000,375,Petrol,Automatic
+bmw,BMW,BMW M4,108,2019,31000,331,Petrol,Automatic
+bmw,BMW,BMW M5,52,2019,66000,460,Petrol,Automatic
+bmw,BMW,BMW M850,60,2020,26000,390,Petrol,Automatic
+bmw,BMW,BMW X1,606,2017,95000,130,Diesel,Automatic
+bmw,BMW,BMW X2,77,2020,34000,140,Diesel,Automatic
+bmw,BMW,BMW X3,405,2015,99000,140,Diesel,Automatic
+bmw,BMW,BMW X3 M,25,2020,32000,353,Petrol,Automatic
+bmw,BMW,BMW X4,48,2015,95000,178,Diesel,Automatic
+bmw,BMW,BMW X5,263,2014,159000,190,Diesel,Automatic
+bmw,BMW,BMW X5 M,28,2021,35000,416,Petrol,Automatic
+bmw,BMW,BMW X6,30,2017,81000,210,Diesel,Automatic
+bmw,BMW,BMW Z3,25,2000,146000,87,Petrol,Manual
+bmw,BMW,BMW Z4,58,2010,79000,145,Petrol,Manual
+bmw,BMW,BMW i3,196,2020,24000,125,Electric,Automatic
+bmw,BMW,BMW i4,40,2022,4000,250,Electric,Automatic
+bmw,BMW,BMW iX,35,2022,9000,240,Electric,Automatic
+bmw,BMW,BMW iX3,20,2021,10000,210,Electric,Automatic
+cadillac,Cadillac,Cadillac XT4,33,2022,0,169,Petrol,Automatic
+chevrolet,Chevrolet,Chevrolet Camaro,70,2019,26000,333,Petrol,Automatic
+citroen,Citroen,Citroen Berlingo,292,2020,31000,81,Diesel,Manual
+citroen,Citroen,Citroen C1,116,2018,44000,53,Petrol,Manual
+citroen,Citroen,Citroen C3,255,2020,26000,61,Petrol,Manual
+citroen,Citroen,Citroen C3 Aircross,194,2021,22000,81,Petrol,Manual
+citroen,Citroen,Citroen C4,155,2021,17000,96,Petrol,Automatic
+citroen,Citroen,Citroen C4 Cactus,34,2019,40000,81,Petrol,Manual
+citroen,Citroen,Citroen C5 Aircross,248,2020,35000,132,Petrol,Automatic
+citroen,Citroen,Citroen C5 X,63,2022,0,133,Hybrid,Automatic
+citroen,Citroen,Citroen Jumper,23,2020,48000,103,Diesel,Manual
+citroen,Citroen,Citroen Spacetourer,28,2021,23000,130,Diesel,Automatic
+dacia,Dacia,Dacia Dokker,106,2019,52000,75,Petrol,Manual
+dacia,Dacia,Dacia Duster,748,2019,37000,92,Petrol,Manual
+dacia,Dacia,Dacia Jogger,128,2023,0,81,Petrol,Manual
+dacia,Dacia,Dacia Lodgy,69,2018,63000,79,Petrol,Manual
+dacia,Dacia,Dacia Logan,135,2018,60000,66,Petrol,Manual
+dacia,Dacia,Dacia Sandero,633,2020,25000,66,Petrol,Manual
+dacia,Dacia,Dacia Spring,61,2022,0,33,Electric,Automatic
+dodge,Dodge,Dodge Challenger,80,2022,6000,280,Petrol,Automatic
+dodge,Dodge,Dodge RAM,249,2020,38000,295,LPG,Automatic
+ferrari,Ferrari,Ferrari 488,38,2018,16000,493,Petrol,Automatic
+ferrari,Ferrari,Ferrari Portofino,24,2020,9000,441,Petrol,Automatic
+ferrari,Ferrari,Ferrari Roma,29,2021,6000,456,Petrol,Automatic
+fiat,Fiat,Fiat 124 Spider,47,2018,34000,103,Petrol,Manual
+fiat,Fiat,Fiat 500,1032,2020,19000,51,Petrol,Manual
+fiat,Fiat,Fiat 500C,458,2020,18000,51,Petrol,Manual
+fiat,Fiat,Fiat 500X,130,2022,10000,103,Petrol,Automatic
+fiat,Fiat,Fiat 500e,74,2022,0,87,Electric,Automatic
+fiat,Fiat,Fiat Doblo,88,2022,5000,77,Diesel,Manual
+fiat,Fiat,Fiat Ducato,38,2022,0,103,Diesel,Manual
+fiat,Fiat,Fiat Grande Punto,56,2009,157000,48,Petrol,Manual
+fiat,Fiat,Fiat Panda,187,2018,44000,51,Petrol,Manual
+fiat,Fiat,Fiat Talento,22,2019,74000,92,Diesel,Manual
+fiat,Fiat,Fiat Tipo,318,2021,15000,74,Petrol,Manual
+ford,Ford,Ford B-Max,141,2015,65000,74,Petrol,Manual
+ford,Ford,Ford C-Max,173,2015,84000,92,Petrol,Manual
+ford,Ford,Ford EcoSport,581,2019,30000,92,Petrol,Manual
+ford,Ford,Ford Edge,202,2018,61000,154,Diesel,Automatic
+ford,Ford,Ford Fiesta,1842,2017,61000,70,Petrol,Manual
+ford,Ford,Ford Focus,2283,2018,65000,92,Petrol,Manual
+ford,Ford,Ford Fusion,29,2006,138000,59,Petrol,Manual
+ford,Ford,Ford Galaxy,51,2018,85000,118,Diesel,Manual
+ford,Ford,Ford Grand C-Max,22,2016,89000,110,Petrol,Manual
+ford,Ford,Ford Ka/Ka+,151,2013,85000,51,Petrol,Manual
+ford,Ford,Ford Kuga,1473,2019,44000,110,Petrol,Manual
+ford,Ford,Ford Mondeo,399,2017,92000,118,Diesel,Automatic
+ford,Ford,Ford Mustang,394,2019,28000,331,Petrol,Automatic
+ford,Ford,Ford Mustang Mach-E,113,2022,6000,216,Electric,Automatic
+ford,Ford,Ford Puma,496,2021,12000,92,Petrol,Manual
+ford,Ford,Ford Ranger,302,2021,24000,156,Diesel,Automatic
+ford,Ford,Ford S-Max,337,2018,85000,132,Diesel,Automatic
+ford,Ford,Ford Tourneo Connect,47,2018,46000,88,Diesel,Manual
+ford,Ford,Ford Tourneo Courier,57,2017,59000,74,Petrol,Manual
+ford,Ford,Ford Tourneo Custom,212,2022,6000,125,Diesel,Manual
+ford,Ford,Ford Transit,206,2015,113000,85,Diesel,Manual
+ford,Ford,Ford Transit Connect,26,2018,82000,74,Diesel,Manual
+ford,Ford,Ford Transit Custom,261,2020,46000,96,Diesel,Manual
+honda,Honda,Honda CR-V,114,2019,33000,127,Petrol,Automatic
+honda,Honda,Honda Civic,84,2019,37000,134,Petrol,Manual
+honda,Honda,Honda HR-V,34,2018,56000,96,Petrol,Manual
+honda,Honda,Honda Jazz,64,2020,19000,75,Hybrid,Automatic
+honda,Honda,Honda e,24,2022,5000,113,Electric,Automatic
+hyundai,Hyundai,Hyundai BAYON,51,2022,2000,74,Petrol,Manual
+hyundai,Hyundai,Hyundai IONIQ,103,2019,32000,88,Electric,Automatic
+hyundai,Hyundai,Hyundai IONIQ 5,70,2022,7000,198,Electric,Automatic
+hyundai,Hyundai,Hyundai KONA,589,2021,24000,130,Petrol,Automatic
+hyundai,Hyundai,Hyundai SANTA FE,92,2019,65000,147,Diesel,Automatic
+hyundai,Hyundai,Hyundai STARIA,25,2023,1000,130,Diesel,Automatic
+hyundai,Hyundai,Hyundai TUCSON,887,2019,43000,130,Petrol,Automatic
+hyundai,Hyundai,Hyundai i10,474,2018,35000,49,Petrol,Manual
+hyundai,Hyundai,Hyundai i20,510,2018,48000,63,Petrol,Manual
+hyundai,Hyundai,Hyundai i30,1008,2019,42000,88,Petrol,Manual
+hyundai,Hyundai,Hyundai i40,36,2016,93000,99,Petrol,Manual
+hyundai,Hyundai,Hyundai iX20,88,2015,62000,66,Petrol,Manual
+hyundai,Hyundai,Hyundai iX35,80,2014,91000,99,Petrol,Manual
+isuzu,Isuzu,Isuzu D-Max,50,2022,2000,120,Diesel,Automatic
+jaguar,Jaguar,Jaguar E-Pace,223,2019,45000,132,Diesel,Automatic
+jaguar,Jaguar,Jaguar F-Pace,229,2019,53000,184,Diesel,Automatic
+jaguar,Jaguar,Jaguar F-Type,126,2021,7000,280,Petrol,Automatic
+jaguar,Jaguar,Jaguar I-Pace,58,2021,12000,294,Electric,Automatic
+jaguar,Jaguar,Jaguar XE,71,2020,36000,184,Petrol,Automatic
+jaguar,Jaguar,Jaguar XF,51,2019,50000,150,Diesel,Automatic
+jeep,Jeep,Jeep Compass,311,2021,10000,110,Petrol,Automatic
+jeep,Jeep,Jeep Gladiator,35,2022,0,194,Diesel,Automatic
+jeep,Jeep,Jeep Grand Cherokee,145,2018,74000,184,Diesel,Automatic
+jeep,Jeep,Jeep Renegade,263,2022,0,96,Petrol,Automatic
+jeep,Jeep,Jeep Wrangler,123,2020,12000,200,Hybrid,Automatic
+kia,Kia,Kia Ceed / cee'd,397,2020,29000,103,Petrol,Manual
+kia,Kia,Kia Ceed SW / cee'd SW,202,2021,18000,104,Petrol,Manual
+kia,Kia,Kia EV6,33,2022,6000,239,Electric,Automatic
+kia,Kia,Kia Niro,194,2020,26000,104,Hybrid,Automatic
+kia,Kia,Kia Picanto,294,2019,33000,56,Petrol,Manual
+kia,Kia,Kia ProCeed / pro_cee'd,114,2020,36000,150,Petrol,Automatic
+kia,Kia,Kia Rio,225,2019,23000,63,Petrol,Manual
+kia,Kia,Kia Sorento,151,2019,67000,147,Diesel,Automatic
+kia,Kia,Kia Soul,38,2020,37000,150,Electric,Automatic
+kia,Kia,Kia Sportage,800,2019,44000,130,Petrol,Automatic
+kia,Kia,Kia Stinger,48,2019,28000,269,Petrol,Automatic
+kia,Kia,Kia Stonic,218,2020,20000,74,Petrol,Manual
+kia,Kia,Kia Venga,28,2018,38000,92,Petrol,Automatic
+kia,Kia,Kia XCeed,323,2022,10000,118,Petrol,Automatic
+lada,Lada,Lada Niva,47,2022,0,61,Petrol,Manual
+lamborghini,Lamborghini,Lamborghini Huracan,30,2019,20000,449,Petrol,Automatic
+lamborghini,Lamborghini,Lamborghini Urus,32,2020,30000,478,Petrol,Automatic
+land-rover,Land Rover,Land Rover Defender,185,2023,5000,221,Diesel,Automatic
+land-rover,Land Rover,Land Rover Discovery,116,2019,67000,190,Diesel,Automatic
+land-rover,Land Rover,Land Rover Discovery Sport,319,2019,47000,132,Diesel,Automatic
+land-rover,Land Rover,Land Rover Range Rover,95,2019,50000,257,Diesel,Automatic
+land-rover,Land Rover,Land Rover Range Rover Evoque,511,2019,38000,132,Diesel,Automatic
+land-rover,Land Rover,Land Rover Range Rover Sport,257,2019,72000,225,Diesel,Automatic
+land-rover,Land Rover,Land Rover Range Rover Velar,245,2019,46000,221,Diesel,Automatic
+maserati,Maserati,Maserati Ghibli,100,2019,45000,257,Petrol,Automatic
+maserati,Maserati,Maserati GranTurismo,24,2020,8000,338,Petrol,Automatic
+maserati,Maserati,Maserati Grecale,23,2022,10000,221,Petrol,Automatic
+maserati,Maserati,Maserati Levante,143,2020,28000,316,Petrol,Automatic
+mazda,Mazda,Mazda 2,295,2022,4000,66,Petrol,Manual
+mazda,Mazda,Mazda 3,227,2019,37000,90,Petrol,Manual
+mazda,Mazda,Mazda 6,228,2019,40000,143,Petrol,Automatic
+mazda,Mazda,Mazda CX-3,274,2019,48000,89,Petrol,Manual
+mazda,Mazda,Mazda CX-30,148,2022,14000,110,Petrol,Manual
+mazda,Mazda,Mazda CX-5,716,2019,41000,129,Petrol,Automatic
+mazda,Mazda,Mazda CX-60,120,2023,4000,147,Diesel,Automatic
+mazda,Mazda,Mazda MX-30,70,2022,5000,107,Electric,Automatic
+mazda,Mazda,Mazda MX-5,231,2021,8000,118,Petrol,Manual
+mercedes-benz,Mercedes-Benz,Mercedes-Benz A 140,21,2003,143000,60,Petrol,Manual
+mercedes-benz,Mercedes-Benz,Mercedes-Benz A 150,99,2006,133000,70,Petrol,Manual
+mercedes-benz,Mercedes-Benz,Mercedes-Benz A 160,97,2010,98000,70,Petrol,Manual
+mercedes-benz,Mercedes-Benz,Mercedes-Benz A 170,69,2005,140000,85,Petrol,Manual
+mercedes-benz,Mercedes-Benz,Mercedes-Benz A 180,473,2015,82000,90,Petrol,Manual
+mercedes-benz,Mercedes-Benz,Mercedes-Benz A 200,267,2018,46000,120,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz A 220,74,2019,39000,140,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz A 250,179,2020,34000,155,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz A 35 AMG,76,2020,30000,225,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz A 45 AMG,54,2017,48000,280,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz AMG GT,167,2019,22000,410,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz B 170,32,2008,132000,85,Petrol,Manual
+mercedes-benz,Mercedes-Benz,Mercedes-Benz B 180,379,2014,75000,90,Petrol,Manual
+mercedes-benz,Mercedes-Benz,Mercedes-Benz B 200,178,2015,69000,115,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz B 220,40,2019,29000,140,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz B 250,48,2020,25000,155,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz C 180,819,2012,112000,115,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz C 200,679,2015,119000,135,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz C 220,882,2015,145000,125,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz C 250,232,2016,112000,150,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz C 300,267,2020,33000,190,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz C 320,27,2007,250000,165,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz C 350,41,2010,228000,170,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz C 400,73,2017,70000,245,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz C 43 AMG,117,2018,60000,270,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz C 63 AMG,168,2017,60000,375,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz CLA 180,120,2017,70000,90,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz CLA 200,177,2018,60000,115,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz CLA 220,100,2017,96000,130,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz CLA 250,108,2019,39000,155,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz CLA 45 AMG,53,2017,66000,280,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz CLK 200,80,2005,160000,120,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz CLK 320,30,2003,171000,160,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz CLS 350,104,2014,162000,195,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz Citan,33,2015,138000,66,Diesel,Manual
+mercedes-benz,Mercedes-Benz,Mercedes-Benz E 200,398,2015,98000,135,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz E 220,670,2017,124000,143,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz E 250,142,2013,135000,150,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz E 280,51,2006,282000,140,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz E 300,193,2019,58000,170,Diesel Hybrid,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz E 320,66,2005,273000,165,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz E 350,372,2013,171000,190,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz E 400,108,2018,63000,245,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz E 450,32,2019,32000,270,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz E 53 AMG,38,2019,47000,320,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz E 63 AMG,58,2018,64000,450,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz EQA 250,29,2022,10000,140,Electric,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz EQC 400,63,2021,17000,300,Electric,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz EQS,28,2023,5000,400,Electric,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz G 500,21,2018,49000,310,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz G 63 AMG,78,2019,34000,430,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLA 180,26,2017,56000,90,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLA 200,94,2016,49000,115,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLA 220,24,2014,93000,125,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLA 250,59,2018,57000,155,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLB 200,27,2022,11000,120,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLB 250,23,2021,21000,165,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 200,54,2022,13000,145,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 220,191,2018,73000,125,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 250,209,2017,84000,150,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 300,132,2020,30000,180,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 350,37,2018,86000,190,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 43 AMG,56,2018,60000,270,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLC 63 AMG,30,2019,49000,375,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLE 350,136,2017,94000,190,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLE 400,40,2023,10000,243,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLE 63 AMG,50,2017,86000,430,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLK 220,68,2012,160000,125,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz GLK 350,27,2010,189000,170,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz ML 320,60,2007,232000,165,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz ML 350,108,2013,177000,190,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz S 350,61,2014,172000,190,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz S 400,20,2019,55000,250,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz S 500,97,2014,107000,335,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz S 63 AMG,31,2016,79000,430,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz SL 320,31,1996,83000,170,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz SL 350,45,2005,85000,180,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz SL 500,26,2002,102000,225,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz SLK 200,157,2007,112000,120,Petrol,Manual
+mercedes-benz,Mercedes-Benz,Mercedes-Benz SLS,33,2012,18000,420,Petrol,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz Sprinter,198,2014,240000,110,Diesel,Manual
+mercedes-benz,Mercedes-Benz,Mercedes-Benz T-Class,26,2023,9000,85,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz V 220,69,2019,41000,120,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz V 250,252,2018,85000,140,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz V 300,118,2021,27000,175,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz Viano,32,2010,221000,150,Diesel,Automatic
+mercedes-benz,Mercedes-Benz,Mercedes-Benz Vito,212,2017,100000,100,Diesel,Manual
+mini,MINI,MINI Cooper,491,2020,32000,100,Petrol,Manual
+mini,MINI,MINI Cooper Cabrio,128,2020,26000,100,Petrol,Automatic
+mini,MINI,MINI Cooper Clubman,64,2020,31000,100,Petrol,Manual
+mini,MINI,MINI Cooper Countryman,42,2020,27000,100,Petrol,Automatic
+mini,MINI,MINI Cooper S,271,2019,37000,141,Petrol,Automatic
+mini,MINI,MINI Cooper S Cabrio,113,2020,27000,141,Petrol,Automatic
+mini,MINI,MINI Cooper S Clubman,55,2020,34000,141,Petrol,Automatic
+mini,MINI,MINI Cooper S Countryman,45,2019,41000,135,Petrol,Automatic
+mini,MINI,MINI Cooper SE,99,2021,13000,135,Electric,Automatic
+mini,MINI,MINI Cooper SE Countryman,81,2019,36000,165,Hybrid,Automatic
+mini,MINI,MINI John Cooper Works,90,2019,35000,170,Petrol,Automatic
+mini,MINI,MINI John Cooper Works Cabrio,33,2020,22000,170,Petrol,Automatic
+mini,MINI,MINI One,355,2019,39000,75,Petrol,Manual
+mini,MINI,MINI One Cabrio,53,2019,31000,75,Petrol,Manual
+mini,MINI,MINI One Clubman,33,2018,38000,75,Petrol,Manual
+mitsubishi,Mitsubishi,Mitsubishi ASX,81,2023,3000,105,Petrol,Automatic
+mitsubishi,Mitsubishi,Mitsubishi Eclipse Cross,173,2022,4000,120,Hybrid,Automatic
+mitsubishi,Mitsubishi,Mitsubishi Outlander,110,2019,50000,110,Hybrid,Automatic
+mitsubishi,Mitsubishi,Mitsubishi Space Star,175,2021,8000,52,Petrol,Manual
+nissan,Nissan,Nissan Juke,195,2022,8000,84,Petrol,Manual
+nissan,Nissan,Nissan Leaf,89,2020,22000,110,Electric,Automatic
+nissan,Nissan,Nissan Micra,313,2022,4000,68,Petrol,Manual
+nissan,Nissan,Nissan Navara,29,2019,69000,140,Diesel,Automatic
+nissan,Nissan,Nissan Qashqai,983,2021,27000,103,Petrol,Manual
+nissan,Nissan,Nissan Townstar,94,2023,0,96,Petrol,Manual
+nissan,Nissan,Nissan X-Trail,142,2020,30000,120,Petrol,Automatic
+opel,Opel,Opel Adam,598,2016,60000,64,Petrol,Manual
+opel,Opel,Opel Astra,2719,2017,83000,92,Petrol,Manual
+opel,Opel,Opel Cascada,77,2016,66000,103,Petrol,Manual
+opel,Opel,Opel Combo,71,2019,47000,75,Petrol,Manual
+opel,Opel,Opel Combo Life,74,2022,1000,81,Petrol,Manual
+opel,Opel,Opel Corsa,2835,2018,47000,66,Petrol,Manual
+opel,Opel,Opel Corsa-e,49,2022,9000,100,Electric,Automatic
+opel,Opel,Opel Crossland,381,2022,9000,96,Petrol,Manual
+opel,Opel,Opel Crossland X,562,2019,28000,96,Petrol,Manual
+opel,Opel,Opel Grandland,156,2022,5000,96,Petrol,Automatic
+opel,Opel,Opel Grandland X,663,2019,42000,96,Petrol,Automatic
+opel,Opel,Opel Insignia,1375,2018,80000,125,Diesel,Automatic
+opel,Opel,Opel Karl,101,2017,40000,55,Petrol,Manual
+opel,Opel,Opel Meriva,372,2009,122000,77,Petrol,Manual
+opel,Opel,Opel Mokka,737,2021,16000,96,Petrol,Manual
+opel,Opel,Opel Mokka X,381,2018,52000,103,Petrol,Manual
+opel,Opel,Opel Mokka-E,41,2022,2000,100,Electric,Automatic
+opel,Opel,Opel Movano,21,2022,0,103,Diesel,Manual
+opel,Opel,Opel Tigra,71,2005,140000,66,Petrol,Manual
+opel,Opel,Opel Vivaro,120,2017,85000,88,Diesel,Manual
+opel,Opel,Opel Zafira,256,2012,142000,92,Diesel,Manual
+opel,Opel,Opel Zafira Life,43,2020,23000,130,Diesel,Automatic
+opel,Opel,Opel Zafira Tourer,56,2015,112000,103,Petrol,Manual
+peugeot,Peugeot,Peugeot 108,75,2019,29000,53,Petrol,Manual
+peugeot,Peugeot,Peugeot 2008,437,2020,25000,96,Petrol,Manual
+peugeot,Peugeot,Peugeot 206,60,2006,140000,55,Petrol,Manual
+peugeot,Peugeot,Peugeot 207,196,2009,128000,88,Petrol,Manual
+peugeot,Peugeot,Peugeot 208,414,2021,15000,74,Petrol,Manual
+peugeot,Peugeot,Peugeot 3008,542,2019,39000,96,Diesel,Automatic
+peugeot,Peugeot,Peugeot 308,476,2021,31000,96,Petrol,Automatic
+peugeot,Peugeot,Peugeot 408,24,2023,2000,133,Hybrid,Automatic
+peugeot,Peugeot,Peugeot 5008,115,2019,58000,96,Diesel,Automatic
+peugeot,Peugeot,Peugeot 508,161,2021,23000,132,Diesel,Automatic
+peugeot,Peugeot,Peugeot Boxer,55,2021,58000,103,Diesel,Manual
+peugeot,Peugeot,Peugeot Rifter,90,2021,31000,96,Diesel,Manual
+porsche,Porsche,Porsche 718,21,2017,17000,220,Petrol,Manual
+porsche,Porsche,Porsche 911,190,2017,32000,331,Petrol,Automatic
+porsche,Porsche,Porsche 991,311,2017,34000,331,Petrol,Automatic
+porsche,Porsche,Porsche 992,170,2022,10000,353,Petrol,Automatic
+porsche,Porsche,Porsche 997,34,2011,61000,283,Petrol,Automatic
+porsche,Porsche,Porsche Boxster,64,2018,34000,257,Petrol,Automatic
+porsche,Porsche,Porsche Cayenne,542,2017,90000,283,Petrol,Automatic
+porsche,Porsche,Porsche Cayman,25,2018,21000,283,Petrol,Automatic
+porsche,Porsche,Porsche Macan,473,2017,74000,250,Petrol,Automatic
+porsche,Porsche,Porsche Panamera,224,2018,60000,338,Petrol,Automatic
+porsche,Porsche,Porsche Taycan,107,2022,15000,420,Electric,Automatic
+renault,Renault,Renault Arkana,114,2022,5000,105,Petrol,Automatic
+renault,Renault,Renault Austral,50,2023,3000,116,Petrol,Automatic
+renault,Renault,Renault Captur,657,2021,19000,96,Petrol,Manual
+renault,Renault,Renault Clio,854,2020,25000,67,Petrol,Manual
+renault,Renault,Renault Espace,41,2019,80000,118,Diesel,Automatic
+renault,Renault,Renault Grand Scenic,91,2018,55000,103,Petrol,Manual
+renault,Renault,Renault Kadjar,506,2019,39000,103,Petrol,Manual
+renault,Renault,Renault Kangoo,129,2017,59000,78,Petrol,Manual
+renault,Renault,Renault Koleos,87,2019,56000,130,Diesel,Automatic
+renault,Renault,Renault Master,45,2023,0,100,Diesel,Manual
+renault,Renault,Renault Megane,589,2017,62000,96,Petrol,Manual
+renault,Renault,Renault Scenic,161,2018,64000,97,Petrol,Manual
+renault,Renault,Renault Talisman,132,2019,40000,138,Petrol,Automatic
+renault,Renault,Renault Trafic,106,2020,69000,92,Diesel,Manual
+renault,Renault,Renault Twingo,386,2017,51000,52,Petrol,Manual
+renault,Renault,Renault ZOE,366,2019,27000,80,Electric,Automatic
+seat,SEAT,SEAT Alhambra,240,2019,71000,110,Diesel,Automatic
+seat,SEAT,SEAT Arona,1552,2021,15000,81,Petrol,Manual
+seat,SEAT,SEAT Ateca,1431,2021,29000,110,Petrol,Automatic
+seat,SEAT,SEAT Ibiza,1316,2019,32000,70,Petrol,Manual
+seat,SEAT,SEAT Leon,2797,2019,47000,110,Petrol,Automatic
+seat,SEAT,SEAT Mii,170,2018,51000,44,Petrol,Manual
+seat,SEAT,SEAT Tarraco,325,2020,36000,110,Petrol,Automatic
+skoda,Skoda,Skoda Citigo,241,2017,58000,44,Petrol,Manual
+skoda,Skoda,Skoda Enyaq,138,2022,9000,150,Electric,Automatic
+skoda,Skoda,Skoda Fabia,1765,2019,36000,70,Petrol,Manual
+skoda,Skoda,Skoda Kamiq,753,2022,5000,81,Petrol,Manual
+skoda,Skoda,Skoda Karoq,844,2020,34000,110,Petrol,Automatic
+skoda,Skoda,Skoda Kodiaq,875,2019,58000,140,Diesel,Automatic
+skoda,Skoda,Skoda Octavia,2328,2019,74000,110,Diesel,Automatic
+skoda,Skoda,Skoda Rapid/Spaceback,223,2016,73000,70,Petrol,Manual
+skoda,Skoda,Skoda Roomster,45,2012,100000,63,Petrol,Manual
+skoda,Skoda,Skoda Scala,525,2021,15000,85,Petrol,Manual
+skoda,Skoda,Skoda Superb,971,2019,74000,140,Diesel,Automatic
+skoda,Skoda,Skoda Yeti,93,2015,80000,81,Petrol,Manual
+smart,smart,smart forFour,177,2019,25000,60,Petrol,Automatic
+smart,smart,smart forTwo,798,2017,41000,52,Petrol,Automatic
+ssangyong,SsangYong,SsangYong Korando,44,2022,4000,120,Petrol,Automatic
+ssangyong,SsangYong,SsangYong MUSSO,21,2023,0,149,Diesel,Automatic
+ssangyong,SsangYong,SsangYong REXTON,22,2022,9000,149,Diesel,Automatic
+ssangyong,SsangYong,SsangYong Tivoli,24,2023,2000,120,Petrol,Automatic
+toyota,Toyota,Toyota Auris,144,2017,69000,85,Hybrid,Automatic
+toyota,Toyota,Toyota Avensis,45,2016,93000,108,Petrol,Manual
+toyota,Toyota,Toyota Aygo,375,2020,21000,53,Petrol,Manual
+toyota,Toyota,Toyota Aygo X,130,2022,4000,53,Petrol,Manual
+toyota,Toyota,Toyota C-HR,817,2022,15000,90,Hybrid,Automatic
+toyota,Toyota,Toyota Corolla,712,2022,13000,103,Hybrid,Automatic
+toyota,Toyota,Toyota Corolla Cross,25,2022,1000,145,Hybrid,Automatic
+toyota,Toyota,Toyota Hilux,45,2023,0,150,Diesel,Automatic
+toyota,Toyota,Toyota Land Cruiser,58,2022,0,150,Diesel,Automatic
+toyota,Toyota,Toyota Proace,186,2022,7000,106,Diesel,Automatic
+toyota,Toyota,Toyota RAV 4,359,2020,35000,160,Hybrid,Automatic
+toyota,Toyota,Toyota Supra,24,2022,4000,250,Petrol,Automatic
+toyota,Toyota,Toyota Yaris,1123,2022,10000,85,Hybrid,Automatic
+toyota,Toyota,Toyota Yaris Cross,195,2023,0,85,Hybrid,Automatic
+toyota,Toyota,Toyota bZ4X,39,2023,1000,150,Electric,Automatic
+volkswagen,Volkswagen,Volkswagen Amarok,25,2023,6000,177,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen Arteon,106,2021,21000,147,Petrol,Automatic
+volkswagen,Volkswagen,Volkswagen Beetle,145,2015,72000,77,Petrol,Manual
+volkswagen,Volkswagen,Volkswagen CC,27,2014,135000,125,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen Caddy,852,2018,63000,75,Diesel,Manual
+volkswagen,Volkswagen,Volkswagen Crafter,47,2022,4000,120,Diesel,Manual
+volkswagen,Volkswagen,Volkswagen Eos,45,2008,137000,103,Petrol,Manual
+volkswagen,Volkswagen,Volkswagen Fox,101,2007,126000,40,Petrol,Manual
+volkswagen,Volkswagen,Volkswagen Golf,4869,2014,105000,90,Petrol,Manual
+volkswagen,Volkswagen,Volkswagen Golf GTE,26,2021,12000,180,Hybrid,Automatic
+volkswagen,Volkswagen,Volkswagen Golf GTI,195,2017,68000,180,Petrol,Automatic
+volkswagen,Volkswagen,Volkswagen Golf Plus,187,2010,132000,77,Petrol,Manual
+volkswagen,Volkswagen,Volkswagen Golf Sportsvan,354,2017,59000,92,Petrol,Manual
+volkswagen,Volkswagen,Volkswagen Golf Variant,288,2017,87000,92,Diesel,Manual
+volkswagen,Volkswagen,Volkswagen ID. Buzz,38,2022,3000,150,Electric,Automatic
+volkswagen,Volkswagen,Volkswagen ID.3,101,2021,16000,150,Electric,Automatic
+volkswagen,Volkswagen,Volkswagen ID.4,48,2021,12000,150,Electric,Automatic
+volkswagen,Volkswagen,Volkswagen ID.5,33,2022,6000,150,Electric,Automatic
+volkswagen,Volkswagen,Volkswagen Lupo,50,2002,160000,37,Petrol,Manual
+volkswagen,Volkswagen,Volkswagen New Beetle,24,2004,158000,75,Petrol,Manual
+volkswagen,Volkswagen,Volkswagen Passat,96,2015,120000,110,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen Passat Alltrack,28,2019,47000,140,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen Passat Variant,1064,2016,132000,110,Diesel,Automatic
 volkswagen,Volkswagen,Volkswagen Phaeton,26,2010,230000,176,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen Polo,2294,2013,99000,59,Petrol,Manual
-volkswagen,Volkswagen,Volkswagen Polo GTI,60,2020,25000,147,Petrol,Automatic
-volkswagen,Volkswagen,Volkswagen Scirocco,134,2011,124000,118,Petrol,Manual
-volkswagen,Volkswagen,Volkswagen Sharan,387,2014,141000,110,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen T-Cross,613,2022,10000,81,Petrol,Automatic
-volkswagen,Volkswagen,Volkswagen T-Roc,943,2020,24000,110,Petrol,Automatic
-volkswagen,Volkswagen,Volkswagen T4,25,2000,349000,65,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen T4 Multivan,44,2000,368000,75,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen T5 Caravelle,31,2008,276000,96,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen T5 Multivan,234,2010,226000,128,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen T5 Transporter,249,2011,220000,96,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen T6 California,130,2019,55000,110,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen T6 Kombi,22,2018,72000,110,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen T6 Multivan,307,2017,80000,146,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen T6 Transporter,151,2017,121000,103,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen T6.1 California,241,2023,0,110,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen T6.1 Multivan,81,2021,20000,146,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen T7 Multivan,40,2022,10000,110,Hybrid,Automatic
-volkswagen,Volkswagen,Volkswagen Taigo,303,2023,3000,81,Petrol,Automatic
-volkswagen,Volkswagen,Volkswagen Tiguan,1751,2016,87000,110,Petrol,Automatic
-volkswagen,Volkswagen,Volkswagen Tiguan Allspace,144,2021,29000,140,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen Touareg,451,2017,92000,193,Diesel,Automatic
-volkswagen,Volkswagen,Volkswagen Touran,1125,2013,138000,103,Diesel,Manual
-volkswagen,Volkswagen,Volkswagen up!,435,2017,54000,48,Petrol,Manual
-volvo,Volvo,Volvo C40,26,2022,7000,300,Electric,Automatic
-volvo,Volvo,Volvo S60,40,2020,32000,145,Petrol,Automatic
-volvo,Volvo,Volvo S90,39,2018,53000,173,Diesel,Automatic
-volvo,Volvo,Volvo V40,71,2017,84000,90,Diesel,Manual
-volvo,Volvo,Volvo V60,342,2019,54000,145,Diesel,Automatic
-volvo,Volvo,Volvo V60 Cross Country,26,2019,80000,140,Diesel,Automatic
-volvo,Volvo,Volvo V90,267,2019,70000,173,Diesel,Automatic
-volvo,Volvo,Volvo V90 Cross Country,56,2019,80000,173,Diesel,Automatic
-volvo,Volvo,Volvo XC40,448,2019,37000,140,Petrol,Automatic
-volvo,Volvo,Volvo XC60,967,2019,60000,145,Diesel,Automatic
-volvo,Volvo,Volvo XC90,353,2019,67000,173,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen Polo,1957,2013,98000,59,Petrol,Manual
+volkswagen,Volkswagen,Volkswagen Polo GTI,51,2020,30000,147,Petrol,Automatic
+volkswagen,Volkswagen,Volkswagen Scirocco,45,2011,130000,118,Petrol,Manual
+volkswagen,Volkswagen,Volkswagen Sharan,206,2012,166000,110,Diesel,Manual
+volkswagen,Volkswagen,Volkswagen T-Cross,583,2022,10000,81,Petrol,Automatic
+volkswagen,Volkswagen,Volkswagen T-Roc,874,2020,22000,110,Petrol,Automatic
+volkswagen,Volkswagen,Volkswagen T4 Multivan,28,2000,369000,75,Diesel,Manual
+volkswagen,Volkswagen,Volkswagen T5 Multivan,118,2008,248000,128,Diesel,Manual
+volkswagen,Volkswagen,Volkswagen T5 Transporter,138,2010,249000,75,Diesel,Manual
+volkswagen,Volkswagen,Volkswagen T6 California,90,2021,56000,110,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen T6 Multivan,224,2018,76000,150,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen T6 Transporter,50,2017,126000,75,Diesel,Manual
+volkswagen,Volkswagen,Volkswagen T6.1 California,236,2023,0,110,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen T6.1 Multivan,65,2021,19000,150,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen T7 Multivan,29,2023,8000,110,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen Taigo,308,2023,3000,81,Petrol,Automatic
+volkswagen,Volkswagen,Volkswagen Tiguan,1371,2017,83000,110,Petrol,Automatic
+volkswagen,Volkswagen,Volkswagen Tiguan Allspace,86,2022,18000,147,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen Touareg,351,2018,84000,193,Diesel,Automatic
+volkswagen,Volkswagen,Volkswagen Touran,749,2013,135000,103,Diesel,Manual
+volkswagen,Volkswagen,Volkswagen up!,386,2017,61000,44,Petrol,Manual
+volvo,Volvo,Volvo V60,243,2020,49000,145,Diesel,Automatic
+volvo,Volvo,Volvo V60 Cross Country,24,2019,77000,140,Diesel,Automatic
+volvo,Volvo,Volvo V90,147,2019,68000,173,Diesel,Automatic
+volvo,Volvo,Volvo V90 Cross Country,36,2019,81000,173,Diesel,Automatic
+volvo,Volvo,Volvo XC40,397,2020,35000,140,Petrol,Automatic
+volvo,Volvo,Volvo XC60,773,2019,56000,145,Diesel,Automatic
+volvo,Volvo,Volvo XC90,303,2019,70000,173,Diesel,Automatic
