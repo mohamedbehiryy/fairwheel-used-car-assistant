@@ -1,0 +1,5 @@
+model,training data,MAE (EUR),median error (%),R2 (log price),accuracy,macro F1
+price,real,2557.0,7.5,0.9566,,
+price,real + fake,2568.0,7.6,0.9564,,
+deal,real,,,,0.8798,0.8723
+deal,real + fake,,,,0.8831,0.876

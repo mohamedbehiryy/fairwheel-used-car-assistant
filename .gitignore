@@ -15,14 +15,9 @@ __pycache__/
 data/raw/
 data/processed/
 
-# Trained models (large, reproducible from code)
-models/*
-# ...but keep the empty models/ folder in git
-!models/.gitkeep
-# Pickled objects / saved models anywhere
+# The 4 trained models in models/*.joblib must be in the repo (course
+# requests), so they are NOT ignored. Other pickled objects are.
 *.pkl
-# Joblib-saved models anywhere
-*.joblib
 
 # Secrets and environment variables
 .env
