@@ -1,0 +1,73 @@
+"""Small data files for the Streamlit app.
+
+data/processed/ is not in git, so the app cannot read it. This script makes two
+small files from data/processed/train.csv that are stored in git:
+- data/car-options.csv: every brand/model with at least 20 offers and its
+  typical year, mileage, power, fuel type and transmission (the default values
+  of the input form in the app)
+- data/real-data-sample.csv: 5,000 random real cars for the real-data page
+
+Run with: .venv/bin/python code_11_app_data.py
+"""
+import pandas as pd
+
+# Same limit as the one-hot encoder in src/features.py: a model with fewer
+# offers is not learned well, so it is not offered in the app.
+MIN_OFFERS = 20
+# Enough cars for tables and charts, small enough to keep in git.
+SAMPLE_SIZE = 5_000
+SEED = 42
+SAMPLE_COLUMNS = [
+    "brand", "model", "year", "car_age", "mileage_in_km", "km_per_year", "power_kw",
+    "fuel_type", "transmission_type", "color", "price_in_euro", "deal_class",
+]
+
+train = pd.read_csv("data/processed/train.csv", index_col=0, low_memory=False)
+print("Real training cars:", len(train))
+
+# Step 1: one row per brand/model with typical values. The median is used for
+# numbers and the most frequent value for categories, so a single odd offer
+# does not change the default value.
+offers = train.groupby(["brand", "model"])["price_in_euro"].transform("size")
+common = train[offers >= MIN_OFFERS]
+options = common.groupby(["brand", "model"]).agg(
+    offers=("price_in_euro", "size"),
+    year=("year", "median"),
+    mileage_in_km=("mileage_in_km", "median"),
+    power_kw=("power_kw", "median"),
+    fuel_type=("fuel_type", lambda s: s.mode().iloc[0]),
+    transmission_type=("transmission_type", lambda s: s.mode().iloc[0]),
+).reset_index()
+options["year"] = options["year"].round().astype(int)
+options["mileage_in_km"] = options["mileage_in_km"].round(-3).astype(int)
+options["power_kw"] = options["power_kw"].round().astype(int)
+print(f"\n1. Brand/model combinations with at least {MIN_OFFERS} offers: {len(options)} "
+      f"(of {train['model'].nunique()}), covering {len(common) / len(train):.1%} of the cars")
+
+# Step 2: brands are stored in lower case ("land-rover"), but every model name
+# starts with the brand as it is normally written ("Land Rover Defender").
+# The app shows that spelling, the models still get the stored value.
+options["brand_name"] = [model[:len(brand)] for brand, model in zip(options["brand"], options["model"])]
+wrong = options["brand_name"].str.lower().str.replace(" ", "-") != options["brand"]
+options.loc[wrong, "brand_name"] = options.loc[wrong, "brand"].str.title()
+print(f"2. Brand names taken from the model names: {options['brand'].nunique()} brands, "
+      f"{wrong.sum()} model names did not start with the brand")
+
+options = options[["brand", "brand_name", "model", "offers", "year", "mileage_in_km",
+                   "power_kw", "fuel_type", "transmission_type"]]
+options.to_csv("data/car-options.csv", index=False)
+print(f"   Saved data/car-options.csv, shape: {options.shape}")
+print(options.sort_values("offers", ascending=False).head(3).to_string(index=False))
+
+# Step 3: a random sample of real cars. The full training file (35 MB) is too
+# big for git, 5,000 cars are enough to show the data in the app.
+sample = train.sample(SAMPLE_SIZE, random_state=SEED)[SAMPLE_COLUMNS]
+sample["km_per_year"] = sample["km_per_year"].round()
+sample.to_csv("data/real-data-sample.csv", index=False)
+print(f"\n3. Saved data/real-data-sample.csv, shape: {sample.shape}")
+
+# Check: the dropdowns in the app take their choices from the sample, so every
+# category the models know should appear in it.
+for col in ["fuel_type", "transmission_type", "color"]:
+    missing = set(train[col].dropna()) - set(sample[col].dropna())
+    print(f"   {col}: {sample[col].nunique()} values in the sample, missing: {sorted(missing) or 'none'}")
