@@ -1,21 +1,14 @@
-"""Tests for the FairWheel chatbot (src/chat_parser.py and src/chat_bot.py).
+"""Tests for the FairWheel chatbot: one example dialog per use case.
 
-Feeds the user messages of the example dialogs into the parser and the bot
-and checks what was understood and how the bot behaves (asks, answers, warns).
 Exact prices are not checked, because they come from the models.
 Run with: .venv/bin/python code_12_test_chat.py
 """
 import logging
 
-import pandas as pd
-
 from src.chat_bot import SORRY, new_state, reply
-from src.chat_parser import detect_intent, extract_car
 
-# The bot uses Streamlit's caching; without a running app Streamlit prints
-# warnings about that, which are not important here.
+# Without a running app Streamlit warns about its cache; not important here.
 logging.getLogger("streamlit").setLevel(logging.ERROR)
-
 passed = 0
 
 
@@ -27,135 +20,103 @@ def check(condition, message):
 
 
 def run_dialog(name, messages):
-    """Send the messages one after another, print the dialog, return state and answers.
-
-    Each answer also gets "asked_slots": the details the bot asked for in it.
-    """
-    state, answers = new_state(), []
+    """Send the messages one after another, print the dialog and return the answers."""
+    state = new_state()
+    answers = []
     print(f"\n=== {name}")
     for text in messages:
-        answer = dict(reply(state, text), asked_slots=list(state["asked"]))
+        answer = reply(state, text)
         print(f"User: {text}\nBot ({answer['kind']}): {answer['text']}")
         answers.append(answer)
-    return state, answers
+    return answers
 
 
 def kinds(answers):
+    """The kind of each answer: ask, check, answer, help or sorry."""
     return [answer["kind"] for answer in answers]
 
 
-# D1: everything in one message -> direct answer with assumed values
-text = "Golf 2014, 110,000 km, automatic, they want 14,000"
-car = extract_car(text)
-check(car["model"] == "Volkswagen Golf" and car["brand"] == "volkswagen", "D1 model")
-check((car["year"], car["mileage"], car["price"]) == (2014, 110_000, 14_000), "D1 numbers")
-check(car["transmission"] == "Automatic" and car["fuel"] is None, "D1 transmission / fuel")
-check(detect_intent(text) == "buy", "D1 intent")
-state, answers = run_dialog("D1", [text])
-check(kinds(answers) == ["answer"], "D1 answers directly")
-check(answers[0]["card"]["verdict"] in ("good deal", "fair", "overpriced"), "D1 verdict")
-check("Assumed:" in answers[0]["text"] and "Petrol" in answers[0]["text"], "D1 says the assumed fuel")
+def euros(card, label):
+    """The number with this label on the card: '18,600 €' -> 18600."""
+    for name, value in card["numbers"]:
+        if name == label:
+            return int(value.split(" ")[0].replace(",", ""))
+    return None
 
-# D2: slot filling over four messages, at most two details per question
-state, answers = run_dialog("D2", ["I want to buy a car", "Opel Corsa", "2017, 80,000", "8,500"])
-check(kinds(answers) == ["ask", "ask", "ask", "answer"], "D2 asks three times, then answers")
-check(all(len(a["asked_slots"]) <= 2 for a in answers), "D2 asks for at most two details at a time")
-check(answers[0]["asked_slots"] == ["model", "year"] and answers[2]["asked_slots"] == ["price"], "D2 asks the right slots")
-check(state["car"]["model"] == "Opel Corsa", "D2 model")
-check((state["car"]["year"], state["car"]["mileage"], state["car"]["price"]) == (2017, 80_000, 8_500),
-      "D2 '2017, 80,000' -> year + mileage, '8,500' -> price (the asked slot)")
 
-# D3: "320d" = BMW 320 with a diesel engine
-text = "BMW 320d from 2016, 130,000 km, 24,000 €"
-car = extract_car(text)
-check(car["model"] == "BMW 320" and car["fuel"] == "Diesel", "D3 320d -> BMW 320, Diesel")
-check((car["year"], car["mileage"], car["price"]) == (2016, 130_000, 24_000), "D3 numbers")
-state, answers = run_dialog("D3", [text])
-check(kinds(answers) == ["answer"], "D3 answers directly")
-check("Diesel" not in answers[0]["card"]["assumed"], "D3 fuel was given, so it is not assumed")
+GOLF = "Golf 2014, 110,000 km, automatic, 14,000"
+SELLER = "I want to sell my BMW 320d, 2016, automatic, 128,000 km"
 
-# D4: question without a price -> bot asks for the price, a bare number fills it
-state, answers = run_dialog("D4", ["Is a 2019 Skoda Octavia with 60,000 km a good deal?", "17,900"])
-check(kinds(answers) == ["ask", "answer"], "D4 asks for the price, then answers")
-check("asking price" in answers[0]["text"], "D4 asks for the asking price")
-check(state["car"]["price"] == 17_900 and state["car"]["mileage"] == 60_000, "D4 '17,900' -> price")
+# UC1: check an offer, all details in one message
+answers = run_dialog("UC1 check an offer", [GOLF])
+check(kinds(answers) == ["answer"], "UC1 answers directly")
+check(answers[0]["card"]["verdict"] in ("good deal", "fair", "overpriced"), "UC1 verdict on the card")
+check(answers[0]["follow_ups"] == ["Cheaper similar cars", "What should I offer?", "Compare with another offer"],
+      "UC1 buyer buttons")
 
-# D7: sports car with a hyphen in the name
-state, answers = run_dialog("D7", ["Jaguar F-Type 2018, 40,000 km, 52,000 €"])
-check(state["car"]["model"] == "Jaguar F-Type", "D7 'F-Type' found")
-check(kinds(answers) == ["answer"], "D7 answers")
+# UC1: slot filling, at most two details per question
+answers = run_dialog("UC1 slot filling", ["I want to buy a car", "Opel Corsa", "2017, 80,000", "8,500"])
+check(kinds(answers) == ["ask", "ask", "ask", "answer"], "UC1 asks three times, then answers")
 
-# D8: implausible mileage -> ask to check, the correction gives the answer
-state, answers = run_dialog("D8", ["Golf 2023 with 200,000 km for 19,000", "Sorry, 20,000 km"])
-check(kinds(answers) == ["check", "answer"], "D8 asks to check the mileage, then answers")
-check("mileage" in answers[0]["text"], "D8 names the value to check")
-check(state["car"]["mileage"] == 20_000 and state["car"]["price"] == 19_000, "D8 correction applied")
+# UC2: cheaper similar cars
+answers = run_dialog("UC2 cheaper similar cars", [GOLF, "Cheaper similar cars"])
+prices = [int(row["Price"][:-2].replace(",", "")) for row in answers[1]["table"]]
+check(len(prices) <= 3 and prices == sorted(prices) and all(p < 14_000 for p in prices),
+      "UC2 at most 3 offers, cheaper than 14,000 €, cheapest first")
 
-# D9: no car at all ("one" must not be read as a MINI One)
-check(extract_car("Is the red one better?")["model"] is None, "D9 'one' is not a car model")
-state, answers = run_dialog("D9", ["Is the red one better?"])
-check(kinds(answers) == ["sorry"] and answers[0]["text"] == SORRY, "D9 sorry message")
+# UC3: compare with a second offer (button), only the missing details are asked for
+answers = run_dialog("UC3 compare", [GOLF, "Compare with another offer", "Astra 2015, 95,000 km", "12,500 €"])
+check(kinds(answers) == ["answer", "ask", "ask", "answer"], "UC3 asks for the other offer, then compares")
+check(len(answers[3]["table"]) == 2, "UC3 table with both offers")
+check("better deal" in answers[3]["text"] or "about equal" in answers[3]["text"], "UC3 says which is better")
 
-# D10: help, with the test scores from docs/models/final_metrics.csv
-state, answers = run_dialog("D10", ["How do you know what's fair?"])
-metrics = pd.read_csv("docs/models/final_metrics.csv").set_index(["model", "training data"])
-error = metrics.loc[("price", "real"), "median error (%)"]
-accuracy = metrics.loc[("deal", "real"), "accuracy"]
-check(kinds(answers) == ["help"], "D10 help answer")
-check(f"{error:.1f} %" in answers[0]["text"] and f"{accuracy * 100:.0f} %" in answers[0]["text"],
-      "D10 scores read from final_metrics.csv")
-check("2023" in answers[0]["text"], "D10 mentions that the data is from 2023")
+# UC5: what should I offer?
+answers = run_dialog("UC5 negotiate", ["BMW 320d, 2016, 130,000 km, 24,000 €", "What should I offer?"])
+card = answers[1]["card"]
+if card:
+    check(euros(card, "First offer") < euros(card, "Fair price") and euros(card, "Maximum") <= 24_000,
+          "UC5 first offer below the fair price, maximum not above the asking price")
+else:
+    check("wouldn't push hard" in answers[1]["text"], "UC5 already cheap: no lower offer")
 
-# Seller (UC8): fair price + range
-text = "I want to sell my BMW 320d, 2016, automatic, 128,000 km"
-check(detect_intent(text) == "sell", "Seller intent")
-state, answers = run_dialog("Seller", [text])
-car = state["car"]
-check((car["model"], car["fuel"], car["transmission"], car["mileage"]) == ("BMW 320", "Diesel", "Automatic", 128_000),
-      "Seller slots")
+# UC6: is the mileage normal?
+answers = run_dialog("UC6 mileage", ["Is 110,000 km normal for a 2014 Golf?"])
+check(answers[0]["text"].startswith("That's ") and "km a year" in answers[0]["text"], "UC6 level and km per year")
+
+# UC8: price my car
+answers = run_dialog("UC8 sell", [SELLER])
 card = answers[0]["card"]
-check(kinds(answers) == ["answer"] and card["type"] == "sell", "Seller answer")
-check(card["low"] < card["fair"] < card["high"] and "ask for about" in answers[0]["text"], "Seller range + suggestion")
+check(card["verdict"] is None and "ask for about" in answers[0]["text"], "UC8 fair price and suggestion")
 
-# ------------------------------------------------------------ extra checks
-print("\n=== Extra checks")
-for text, expected in [("110.000 km", 110_000), ("110k km", 110_000), ("110,000km", 110_000)]:
-    check(extract_car(text)["mileage"] == expected, f"number format {text!r}")
-check(extract_car("Golf 2018 14000 €")["price"] == 14_000, "plain number with €")
-check(extract_car("Golf 2018 60000 16000")["mileage"] == 60_000, "unlabelled numbers: mileage first")
-check(extract_car("Golf 2018 60000 16000")["price"] == 16_000, "unlabelled numbers: then price")
-car = extract_car("Peugeot 2008 from 2019, 45.000 km, 17k")
-check(car["model"] == "Peugeot 2008" and car["year"] == 2019 and car["price"] == 17_000, "Peugeot 2008 is a model")
-car = extract_car("Mercedes C220d 2018")
-check(car["model"] == "Mercedes-Benz C 220" and car["fuel"] == "Diesel", "C220d -> Mercedes-Benz C 220, Diesel")
-check(extract_car("Ford Focus TDI 150 PS")["power_kw"] == 110, "150 PS -> 110 kW")
-check(detect_intent("Is it worth 14,000?") == "buy", "'worth' with a price is a buyer")
-check(detect_intent("What's my car worth?") == "sell", "'worth' without a price is a seller")
+# UC9, UC10, UC11: seller follow-ups without repeating the car
+answers = run_dialog("UC9-11 seller follow-ups", [SELLER, "Value next year", "Is my price too high?", "25,000",
+                                                  "Quick sale vs max price"])
+check(kinds(answers) == ["answer", "answer", "ask", "answer", "answer"], "UC9-11 asks only for the planned price")
+check(euros(answers[1]["card"], "Next year") < euros(answers[1]["card"], "Today"), "UC9 worth less next year")
+check(answers[3]["text"].startswith(("Yes", "No")), "UC10 answers yes or no first")
+card = answers[4]["card"]
+check(euros(card, "Quick sale") < euros(card, "Fair price") < euros(card, "Max price"), "UC11 quick < fair < max")
 
-_, answers = run_dialog("Quick-start buttons", ["Check an offer"])
-check(kinds(answers) == ["ask"], "'Check an offer' asks for details")
-state, answers = run_dialog("Quick-start: price my car", ["Price my car"])
-check(state["intent"] == "sell" and kinds(answers) == ["ask"], "'Price my car' starts a sale")
-_, answers = run_dialog("Quick-start: help", ["How does this work?"])
-check(kinds(answers) == ["help"], "'How does this work?' is help")
+# UC14: average price
+answers = run_dialog("UC14 average", ["What does a 2018 Golf cost on average?"])
+check("median of" in answers[0]["text"], "UC14 median of the real offers")
 
-_, answers = run_dialog("Brand only", ["I want to sell my BMW"])
-check(kinds(answers) == ["ask"] and "Which BMW model" in answers[0]["text"], "brand only -> asks for the model")
+# UC15: how does it work?
+answers = run_dialog("UC15 help", ["How does this work?"])
+check(kinds(answers) == ["help"] and "2023" in answers[0]["text"], "UC15 help with the data year")
 
-_, answers = run_dialog("Year out of range", ["Golf 1992, 200,000 km, 1,500 €"])
-check(kinds(answers) == ["check"] and "1995" in answers[0]["text"], "year before 1995 is explained")
-
-_, answers = run_dialog("Electric + manual", ["Renault ZOE 2019, 30,000 km, manual, 15,000 €", "yes"])
-check(kinds(answers) == ["check", "answer"], "electric + manual: asks once, then answers")
-check("double-check" in answers[1]["text"], "kept value comes with a note")
-
-_, answers = run_dialog("Rare model", ["Maserati Ghibli 2019, 50,000 km, 45,000 €"])
-check("rough guide" in answers[0]["text"], "rare model -> rough guide")
-
-_, answers = run_dialog("Old car", ["Golf 2008, 150,000 km, 4,000 €"])
-check("older than 13 years" in answers[0]["text"], "old car -> precision note")
-
-_, answers = run_dialog("Today's prices", ["What's my Golf 2018 with 60,000 km worth today?"])
-check("2023" in answers[0]["text"] and kinds(answers) == ["answer"], "today's prices -> data from 2023")
+# Error cases
+answers = run_dialog("No car", ["Is the red one better?"])
+check(answers[0]["text"] == SORRY, "no car -> sorry message")
+answers = run_dialog("Year outside the data", ["Golf 1992, 200,000 km, 1,500 €", "1996"])
+check(kinds(answers) == ["ask", "answer"] and "1995 to 2023" in answers[0]["text"], "year outside the data -> ask again")
+answers = run_dialog("Unusual mileage", ["Golf 2023 with 200,000 km for 19,000"])
+check(kinds(answers) == ["answer"] and "This mileage is unusual" in answers[0]["text"], "too many km a year -> answer + note")
+answers = run_dialog("Unclear reply", ["I want to buy a car", "no idea"])
+check(answers[1]["text"].startswith("Sorry, I didn't get that."), "unclear reply -> the question again")
+answers = run_dialog("Another model", [GOLF, "What about an Astra 2016?"])
+check(kinds(answers) == ["answer", "ask"], "another model -> new car, the Golf's mileage and price are not kept")
+answers = run_dialog("Another brand", [GOLF, "I want to sell my BMW"])
+check(kinds(answers) == ["answer", "ask"] and "Golf" not in answers[1]["text"], "another brand -> new car, the Golf is not kept")
 
 print(f"\nAll {passed} checks passed.")

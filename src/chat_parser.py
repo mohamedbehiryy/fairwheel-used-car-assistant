@@ -1,11 +1,7 @@
-"""Understanding the chat messages of the FairWheel chatbot.
+"""Understanding the chat messages of the FairWheel chatbot (keywords and regular expressions).
 
-Pure functions without Streamlit, so they can be tested on their own
-(code_12_test_chat.py). Everything is rule-based (keywords and regular
-expressions), no language model:
-- detect_intent(text): what the user wants: "buy", "sell", "help" or "unknown"
+- detect_intent(text): what the user wants, e.g. "buy", "sell", "help", "cheaper" or "unknown"
 - extract_car(text): the car details in the message (missing details are None)
-- asks_about_today(text): does the user ask about today's prices?
 """
 import re
 import unicodedata
@@ -23,7 +19,24 @@ SELL_PHRASES = ["sell", "selling", "my car", "asking price for my"]
 # "worth" counts as selling ("what is my car worth?") only when no price is
 # given: "is it worth 14,000?" is a buyer who checks an offer.
 BUY_PHRASES = ["buy", "buying", "deal", "offer", "they want", "wants"]
-TODAY_PHRASES = ["today", "now", "nowadays", "currently", "current", "these days", "this year"]
+# Checked before "sell" and "buy" and in this order, because they can contain
+# those words ("What should I offer?"). "Quick sale vs max price" is not a comparison.
+TASK_PHRASES = [
+    ("negotiate", ["what should i offer", "how much should i offer", "negotiate", "negotiation",  # UC5
+                   "haggle", "bargain", "first offer"]),
+    ("quick_vs_max", ["quick sale", "sell quickly", "sell fast", "max price", "maximum price",     # UC11
+                      "highest price"]),
+    ("next_year", ["next year", "in a year", "will it lose", "lose value", "depreciation",        # UC9
+                   "depreciate"]),
+    # UC10. Only clear seller words: "is 14,000 too much?" from a buyer is a normal offer check.
+    ("price_check", ["my price", "want to ask", "plan to ask", "planning to ask", "should i ask"]),
+    ("cheaper", ["cheaper", "less expensive", "lower price", "alternatives"]),                     # UC2
+    # UC6 also needs a mileage word (see MILEAGE_WORDS), so "a normal price" is not about mileage.
+    ("mileage_check", ["normal", "typical", "a lot", "too many", "high mileage", "average"]),
+    ("average", ["average", "usually cost", "typical price"]),                                     # UC14
+    ("compare", ["compare", "comparison", "versus", "vs", "which is better", "which one is better"]),  # UC3
+]
+MILEAGE_WORDS = ["km", "kms", "mileage", "kilometers", "kilometres"]
 
 # --------------------------------------------------------------- car names
 # Other common ways to write a brand.
@@ -71,7 +84,7 @@ NUMBER = re.compile(
     r"\s?(km|kms|kilomet\w*|€|euros?|eur|kw|ps|hp)?"
     r"(?![a-z0-9])"
 )
-PRICE_BEFORE = re.compile(r"(€|euros?|eur|for|want|wants|asking|price|pay|paying|costs?|worth)\W*$")
+PRICE_BEFORE = re.compile(r"(€|euros?|eur|for|want|wants|asking|ask|price|pay|paying|costs?|worth)\W*$")
 MILEAGE_BEFORE = re.compile(r"(mileage|odometer|driven|done)\W*$")
 YEAR_MIN, YEAR_MAX = 1990, 2030             # wider than the data, so the bot can explain the limits
 # A number without a unit is only taken as mileage or price when it is at
@@ -94,22 +107,25 @@ def _name_pattern(name):
     return SEP.join(re.escape(w) for w in re.findall(r"[a-z0-9]+", _plain(name)))
 
 
-def detect_intent(text):
-    """'help', 'sell', 'buy' or 'unknown' (checked in this order)."""
+def detect_intent(text, user_type=None):
+    """'help', a task of TASK_PHRASES, 'sell', 'buy' or 'unknown'; user_type is 'buy', 'sell' or None."""
     plain = _plain(text)
     if _has_phrase(plain, HELP_PHRASES):
         return "help"
+    for task, phrases in TASK_PHRASES:
+        if task == "mileage_check" and not _has_phrase(plain, MILEAGE_WORDS):
+            continue
+        if _has_phrase(plain, phrases):
+            return task
     price_given = extract_car(text)["price"] is not None
     if _has_phrase(plain, SELL_PHRASES) or (_has_phrase(plain, ["worth"]) and not price_given):
         return "sell"
+    # A seller who names a price ("and 25,000?") asks if that price is too high.
+    if price_given and user_type == "sell" and not _has_phrase(plain, BUY_PHRASES):
+        return "price_check"
     if price_given or _has_phrase(plain, BUY_PHRASES):
         return "buy"
     return "unknown"
-
-
-def asks_about_today(text):
-    """True if the user asks about current prices (the data is from 2023)."""
-    return _has_phrase(_plain(text), TODAY_PHRASES)
 
 
 @lru_cache(maxsize=1)
@@ -146,11 +162,7 @@ def _car_names():
 
 
 def _find_model(plain):
-    """(model, brand, match) of the best model in the text, or None.
-
-    The longest match wins, so "Golf Variant" is preferred to "Golf" and
-    "BMW 320d" to "320d".
-    """
+    """(model, brand, match) of the longest model name in the text ("Golf Variant" before "Golf"), or None."""
     best = None
     for model, brand, patterns in _car_names()[1]:
         for pattern in patterns:
@@ -177,19 +189,7 @@ def _number_value(raw, thousands):
 
 
 def _read_numbers(plain, car, asked, fill_order):
-    """Put the numbers of the message into year, mileage, price and power.
-
-    Rules, in this order:
-    1. A unit decides: km -> mileage, € / eur / euro -> price, kW / PS / hp -> power.
-    2. A word before decides: "for", "want", "price", "asking", "pay" ... -> price;
-       "mileage", "driven" -> mileage.
-    3. A 4-digit number from 1990 to 2030 is the year.
-    4. Numbers without a unit go to the details the bot just asked for
-       (asked), in that order. If the bot asked for nothing, they fill the
-       details in fill_order (normally mileage, then price, the order of our
-       example "Golf 2018, 60,000 km, 16,000 €"), and only numbers of at
-       least 1,000 count.
-    """
+    """Numbers -> slots: by unit, by the word before, 4 digits = year, the rest -> asked slots, then fill_order."""
     numbers_asked = [slot for slot in asked if slot in ("year", "mileage", "price")]
     # If the bot asked only for the price, "1999" is a price, not a year.
     year_allowed = not numbers_asked or "year" in numbers_asked
@@ -216,24 +216,19 @@ def _read_numbers(plain, car, asked, fill_order):
         elif car[slot] is None:
             car[slot] = value
 
-    if numbers_asked:
-        targets, minimum = numbers_asked, 0
-    else:
-        targets, minimum = list(fill_order), MIN_UNLABELLED
     for raw, value in unlabelled:
-        free = [slot for slot in targets if car[slot] is None]
         # A year that was asked for must at least look like a year ("1985").
-        free = [slot for slot in free if slot != "year" or re.fullmatch(r"\d{4}", raw)]
-        if free and value >= minimum:
+        free_asked = [slot for slot in numbers_asked
+                      if car[slot] is None and (slot != "year" or re.fullmatch(r"\d{4}", raw))]
+        free = [slot for slot in fill_order if car[slot] is None]
+        if free_asked:
+            car[free_asked[0]] = value
+        elif free and value >= MIN_UNLABELLED:
             car[free[0]] = value
 
 
 def extract_car(text, asked=(), fill_order=("mileage", "price")):
-    """Car details in one message: brand, model, year, mileage, price, power_kw, fuel, transmission.
-
-    Missing details are None. asked = details the bot just asked for, so a
-    bare number like "8,500" can be put into the right place.
-    """
+    """Car details in one message (missing ones are None); asked = the slots the bot just asked for."""
     plain = _plain(text)
     car = dict.fromkeys(["brand", "model", "year", "mileage", "price", "power_kw", "fuel", "transmission"])
     found = _find_model(plain)

@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # Choice in the sidebar -> part of the joblib file name.
 TRAINING_DATA = {"Real data": "real", "Real + fake data": "with_fake"}
 DEAL_CLASSES = ["good deal", "fair", "overpriced"]
+# Shown when the deal model and the price difference give different classes.
+MODELS_DISAGREE = "My two models disagree on this offer, so check it carefully."
 # One model name covers weak and strong engine versions (Golf: 55-228 kW for
 # 98 % of the offers), so a wide range is normal. Outside half to double the
 # typical power it is most likely a typo (only 0.9 % of real offers).
@@ -30,6 +32,11 @@ POWER_MIN_FACTOR, POWER_MAX_FACTOR = 0.5, 2.0
 # A typical car drives about 11,000 km a year, 99 % of the real offers less
 # than 36,000 km. More than 60,000 km a year is most likely a typo.
 MAX_KM_PER_YEAR = 60_000
+# Lookups in the real offers (chatbot). "Similar" cars are the same model, fuel
+# and gearbox, at most one year apart and with at most 20 % more or less mileage.
+LOOKUP_FILE = "data/lookup-cars.csv.gz"
+SIMILAR_YEARS = 1
+SIMILAR_MILEAGE = 0.20
 
 
 @st.cache_data
@@ -181,3 +188,37 @@ def final_metric(task, training_data, column):
 def median_error(training_data):
     """Median % error of the price model on the real test cars."""
     return final_metric("price", training_data, "median error (%)")
+
+
+@st.cache_data
+def load_lookup():
+    """The cleaned real offers for the chatbot lookups (made by code_11), read only once.
+
+    add_features adds car_age and km_per_year exactly like for the models.
+    """
+    return add_features(pd.read_csv(ROOT / LOOKUP_FILE))
+
+
+def offers_for(model, year):
+    """All real offers of one model and first-registration year."""
+    cars = load_lookup()
+    return cars[(cars["model"] == model) & (cars["year"] == year)]
+
+
+def similar_offers(car):
+    """Real offers similar to the car (same model, fuel and gearbox, year and mileage close)."""
+    cars = load_lookup()
+    mileage = car["mileage_in_km"]
+    return cars[
+        (cars["model"] == car["model"])
+        & (cars["fuel_type"] == car["fuel_type"])
+        & (cars["transmission_type"] == car["transmission_type"])
+        & cars["year"].between(car["year"] - SIMILAR_YEARS, car["year"] + SIMILAR_YEARS)
+        & cars["mileage_in_km"].between(mileage * (1 - SIMILAR_MILEAGE), mileage * (1 + SIMILAR_MILEAGE))
+    ]
+
+
+def typical_km_per_year(model):
+    """Median km per year of all real offers of a model."""
+    cars = load_lookup()
+    return float(cars.loc[cars["model"] == model, "km_per_year"].median())

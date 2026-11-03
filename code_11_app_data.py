@@ -8,6 +8,8 @@ small files from data/processed/train.csv that are stored in git:
 - data/real-data-sample.csv: 5,000 random real cars for the real-data page
 - data/dataset-sizes.csv: number of real training, real test and fake cars,
   so the app can show them without typing the numbers into the code
+- data/lookup-cars.csv.gz: the cleaned real offers of these models, for the
+  chatbot lookups (average price, normal mileage, cheaper similar cars)
 
 Run with: .venv/bin/python code_11_app_data.py
 """
@@ -86,3 +88,17 @@ sizes = pd.DataFrame({
 sizes.to_csv("data/dataset-sizes.csv", index=False)
 print("\n4. Saved data/dataset-sizes.csv:")
 print(sizes.to_string(index=False))
+
+# Step 5: the chatbot looks things up in real offers ("What does a 2018 Golf
+# cost on average?", "Are there cheaper ones?"). The cleaned real data is used,
+# so all real offers count, not only the labelled ones, and no fake cars. Only
+# the models the chat knows and the columns it needs are kept, and the file is
+# compressed (13 MB as plain CSV, about 2 MB as .csv.gz; pandas reads both).
+LOOKUP_COLUMNS = ["brand", "model", "year", "mileage_in_km", "price_in_euro", "fuel_type",
+                  "transmission_type", "power_kw"]
+clean = pd.read_csv("data/processed/cars_clean.csv", index_col=0, low_memory=False)
+lookup = clean[clean["model"].isin(options["model"])][LOOKUP_COLUMNS].copy()
+lookup["price_in_euro"] = lookup["price_in_euro"].round().astype(int)
+lookup.to_csv("data/lookup-cars.csv.gz", index=False)
+print(f"\n5. Saved data/lookup-cars.csv.gz: {len(lookup):,} real offers of {lookup['model'].nunique()} models "
+      f"(of {len(clean):,} cleaned offers)")
