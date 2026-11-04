@@ -168,6 +168,20 @@ fig.savefig(path, dpi=150, bbox_inches="tight")
 plt.close(fig)
 saved.append(path)
 
+# 8. Line graph of the median price per first-registration year: one value per
+# year, so the trend over time is easy to see.
+year_median = df.groupby("year")["price_in_euro"].median()
+fig, ax = plt.subplots(figsize=(9, 5))
+ax.plot(year_median.index, year_median.values, marker="o", color=BLUE)
+ax.set_title("Median offer price per first-registration year")
+ax.set_xlabel("First-registration year")
+ax.set_ylabel("Median price (EUR)")
+ax.yaxis.set_major_formatter(thousands)
+path = f"{OUT_DIR}/08_median_price_by_year_line.png"
+fig.savefig(path, dpi=150, bbox_inches="tight")
+plt.close(fig)
+saved.append(path)
+
 print("\nCorrelation with price_in_euro:")
 print(corr["price_in_euro"].drop("price_in_euro").round(3).to_string())
 

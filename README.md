@@ -1,6 +1,6 @@
 Behiry, Mohamed
 
-Used-Car Deal Assistant
+FairWheel – Used-Car Deal Assistant
 
 https://mygit.th-deg.de/mb06986/assistant-project-mohamedbehiry
 
@@ -8,77 +8,36 @@ https://mygit.th-deg.de/mb06986/assistant-project-mohamedbehiry/-/wikis/home
 
 # Project description
 
+Buyers of used cars in Germany often cannot tell if an offer has a fair price, and sellers do not know what price to ask.
+FairWheel helps both: a regression model estimates the fair price of a car, and a classification model rates an offer as good deal, fair or overpriced compared with similar cars.
+Both models are trained on 128,916 real AutoScout24 offers from 2023.
+The Streamlit app has six pages: a rule-based chatbot, a buyer page, a seller page, a real-data page, a fake-data page and an About page.
+Voice input and output are planned.
+
 Course: Assistance Systems, Prof. Dr.-Ing. Udo Garmann, Deggendorf Institute of Technology (THD), WS 26/27
-
-## Problem
-
-Buyers of used cars in Germany often cannot tell whether an offer is fairly priced.
-Prices depend on many factors at once (brand, model, age, mileage, power, fuel type),
-and comparing hundreds of listings by hand takes a lot of time. Many buyers
-therefore overpay or miss good offers, and sellers do not know what price to ask.
-
-## User types
-
-- **Buyer:** wants to know if a used-car offer is worth its price.
-- **Seller:** wants to know what price to ask for their car.
-
-## AI components
-
-- **Price estimation (regression, next step):** a scikit-learn regression model will be
-  trained on real used-car listings to estimate the fair price of a car. It will predict
-  the logarithm of the price, because prices are strongly right-skewed (skewness 4.75,
-  after the logarithm -0.42).
-- **Deal class (classification, next step):** a classifier will rate an offer as
-  *good deal*, *fair* or *overpriced*. The labels already exist: they compare the price
-  of each offer with the median price of similar cars (same brand, model, year,
-  mileage band and fuel type).
-- **Similar cars (planned):** a nearest-neighbour search shows comparable cars that
-  are cheaper, so the user has alternatives.
-- **Speech:** speech recognition for voice input and text-to-speech to read the
-  result aloud.
-
-A classification by car condition (good / medium / bad) was checked first, but the
-dataset cannot support it: only 124 of 251,079 offers mention damage, and the offer
-descriptions are short titles (median 38 characters). The deal class replaces it
-(agreed with Prof. Garmann on 27 Oct 2026). Details are on the Wiki page
-*Data Engineering*.
-
-## Interaction
-
-The user opens a Streamlit app and enters the details of a car (brand, model, year,
-mileage, power, fuel type, transmission), either with input widgets or by voice.
-A buyer also enters the asking price and gets the deal class (good deal, fair or
-overpriced), the estimated fair price and a few similar cars. A seller gets the
-estimated fair price as a suggestion for the asking price. The result can also be
-read aloud.
-
-## Proposal
-
-The Used-Car Deal Assistant helps buyers and sellers judge used-car prices in Germany.
-A regression model trained on real AutoScout24 offers estimates a fair price, and a
-classifier rates an offer as a good deal, fair or overpriced compared with similar cars.
-Users can type or talk to the assistant in a Streamlit app.
 
 # Installation
 
 ## Prerequisites
 
-- Python 3.13 or newer (tested with Python 3.13.16)
-- macOS only: PortAudio is needed for PyAudio (`brew install portaudio`)
+- Python 3.13.16
+- macOS only: PyAudio needs PortAudio, so install it first with `brew install portaudio`
 
-Python libraries (the exact versions are pinned in `requirements.txt`):
+Python libraries (the same versions are pinned in `requirements.txt`):
 
 | Library | Version |
 |---|---|
-| pandas | 3.0.6 |
-| numpy | 2.5.3 |
-| scikit-learn | 1.9.1 |
+| Faker | 40.44.0 |
+| joblib | 1.6.0 |
 | matplotlib | 3.11.2 |
-| seaborn | 0.13.2 |
-| streamlit | 1.65.0 |
-| SpeechRecognition | 3.17.0 |
-| pyttsx3 | 2.99 |
+| numpy | 2.5.3 |
+| pandas | 3.0.6 |
 | PyAudio | 0.2.14 |
+| pyttsx3 | 2.99 |
+| scikit-learn | 1.9.1 |
+| seaborn | 0.13.2 |
+| SpeechRecognition | 3.17.0 |
+| streamlit | 1.65.0 |
 
 ## Setup
 
@@ -88,52 +47,71 @@ cd assistant-project-mohamedbehiry
 python3.13 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python code_01_check_env.py        # checks the main libraries and tests text-to-speech
 ```
 
-Then download the dataset (see *Data*) and save it as `data/raw/data.csv`.
+The app only needs the files that are already in the repository.
+To run the data scripts again, download the dataset (see *Data*) and save it as `data/raw/data.csv`.
 
 # Data
 
 Original source: Germany Used Cars Dataset 2023 by *wspirat* on Kaggle:
 https://www.kaggle.com/datasets/wspirat/germany-used-cars-dataset-2023
 
-- Used-car offers scraped from AutoScout24 (Germany), registration years 1995–2023
-- Table-based data (CSV) with 251,079 rows and 14 columns: brand, model, color,
-  registration date, year, price, power (kW and PS), transmission type, fuel type,
-  fuel consumption (two columns), mileage and offer description
-- Licence: CC0: Public Domain
+Licence: CC0: Public Domain
 
-The dataset is **not** included in this repository because of its size (about 36 MB).
-Download it from Kaggle and place the CSV file at `data/raw/data.csv`.
+Files in `data/`:
 
-## Data processing
-
-The scripts turn the raw data into the files used for the models. The processed
-files are created in `data/processed/` and are not stored in git.
-
-| Step | Script | Result |
-|---|---|---|
-| Cleaning: duplicates, values in the wrong column, missing power or mileage, implausible price, mileage, year and power, model names that are only the brand | `code_04_clean_data.py` | `cars_clean.csv`, 241,526 offers |
-| Deal-class label | `code_06_create_label.py` | `cars_labeled.csv`, 198,001 offers |
-| New features, train/test split (80/20, stratified by deal class) | `code_07_features.py` | `train.csv` 158,400 · `test.csv` 39,601 |
-
-**Deal class:** ratio = price ÷ median price of similar cars (groups with at least
-5 cars). Good deal: ratio ≤ 0.90 · fair: between 0.90 and 1.10 · overpriced:
-ratio ≥ 1.10. Ratios below 0.5 or above 2.0 are removed as likely errors.
-Shares: fair 53.7 %, overpriced 24.4 %, good deal 21.9 %.
-
-**Features:** numeric `car_age`, `mileage_in_km`, `km_per_year`, `power_kw`
-(missing values filled with the median, then scaled with StandardScaler);
-categorical `brand`, `model`, `fuel_type`, `transmission_type`, `color`
-(missing values filled with the most frequent value, then one-hot encoded).
-**Targets:** `log_price` (regression) and `deal_class` (classification).
+- `data/raw/data.csv`: the original Kaggle file, 251,079 offers (not in git, download it from Kaggle)
+- `data/processed/cars_clean.csv`: the cleaned offers, 241,526 rows (not in git, made by `code_04_clean_data.py`)
+- `data/processed/cars_labeled.csv`: the cleaned offers with a deal class, 161,145 rows (not in git, made by `code_06_create_label.py`)
+- `data/processed/train.csv` and `data/processed/test.csv`: the 80/20 split, 128,916 and 32,229 rows (not in git, made by `code_07_features.py`)
+- `data/fake-data.csv`: 14,653 generated (fake) offers (made by `code_08_fake_data.py`)
+- `data/real-data-sample.csv`: 5,000 random real training offers for the real-data page (made by `code_11_app_data.py`)
+- `data/car-options.csv`: the 486 brand/model combinations with at least 20 training offers and their typical values, for the input widgets and the chatbot (made by `code_11_app_data.py`)
+- `data/lookup-cars.csv.gz`: 226,164 cleaned real offers of these models, for the chatbot lookups (made by `code_11_app_data.py`)
+- `data/dataset-sizes.csv`: the number of real training, real test and fake cars, shown in the app (made by `code_11_app_data.py`)
 
 # Basic Usage
 
-The Streamlit app is not built yet. At the moment the project consists of the data
-pipeline. Run the scripts in this order from the project folder, with the virtual
-environment active:
+Start the app from the project folder, with the virtual environment active:
+
+```bash
+streamlit run app.py
+```
+
+The app opens in the browser on the Chat page.
+
+## Screencast
+
+Will be added for the final submission.
+
+## Lena, the buyer: check an offer and find cheaper cars (UC1 -> UC2)
+
+1. Start the app. The Chat page opens.
+2. Click "Check an offer".
+3. Type the car and the asking price, for example `Volkswagen Golf 2018, 60,000 km, 16,000 €`.
+4. The bot says if the offer is a good deal, fair or overpriced. A card shows the fair price, the asking price and the difference.
+5. Click "Cheaper similar cars". The bot shows up to 3 real offers of similar cars that cost less, in a table.
+
+## Thomas, the seller: price a car (UC8 -> UC11)
+
+1. Start the app. The Chat page opens.
+2. Click "Price my car".
+3. Type the car, for example `BMW 320d 2016`, and then the mileage when the bot asks, for example `128,000 km`.
+4. The bot shows the fair price and a realistic asking price range.
+5. Click "Quick sale vs max price". The bot shows a price for a quick sale and the highest price that still counts as fair.
+
+## Model and data pages
+
+1. In the sidebar, choose a page under *Models* or *Data*.
+2. On "Buyer: deal model" and "Seller: price model", choose the car with the input widgets (brand, model, year, mileage, power, fuel type, transmission, colour). The buyer page also needs the asking price.
+3. In the sidebar, choose "Real data" or "Real + fake data" to switch between the two versions of each model.
+4. "Real data" shows the 5,000 sample offers with filters for brand and year, statistics and charts.
+5. "Fake data" shows the 14,653 fake offers and compares them with the real offers.
+
+# Data processing
+
+The scripts are run in this order from the project folder:
 
 ```bash
 python code_01_check_env.py           # checks the environment and tests text-to-speech
@@ -143,46 +121,31 @@ python code_04_clean_data.py          # cleaning -> data/processed/cars_clean.cs
 python code_05_eda.py                 # charts -> docs/eda/
 python code_06_create_label.py        # deal class -> data/processed/cars_labeled.csv
 python code_07_features.py            # features and split -> data/processed/train.csv, test.csv
+python code_08_fake_data.py           # fake data -> data/fake-data.csv
+python code_09_train_models.py        # baselines and first models -> docs/models/model_comparison.csv
+python code_10_tune_evaluate.py       # tuning, final models -> models/*.joblib, docs/models/
+python code_11_app_data.py            # small data files for the app -> data/
+python code_12_test_chat.py           # tests of the chatbot dialogs
 ```
 
-## Screencast
+| Step | Result |
+|---|---|
+| Cleaning | 241,526 offers |
+| Deal class label | 161,145 offers: fair 66.2 %, overpriced 18.2 %, good deal 15.6 % |
+| Train/test split (80/20, stratified by deal class) | 128,916 train, 32,229 test |
+| Fake data | 14,653 offers |
 
-A screencast will be added to the Wiki when the app is ready.
-
-## Use case 1: A buyer checks an offer (planned)
-
-1. Start the Streamlit app.
-2. Choose "Buyer".
-3. Enter the car details and the asking price, or say them.
-4. The app shows the deal class (good deal, fair or overpriced), the estimated
-   fair price and cheaper similar cars, and can read the result aloud.
-
-## Use case 2: A seller finds a price (planned)
-
-1. Start the Streamlit app.
-2. Choose "Seller".
-3. Enter the car details, or say them.
-4. The app shows a realistic asking price for the car.
+The details are in the Wiki.
 
 # Project structure
 
 ```
-code_0X_*.py      pipeline scripts, run in order (see Basic Usage)
-src/              shared code (features.py: features for training and the app)
-data/raw/         original dataset (not in git)
-data/processed/   cleaned and labelled data, train/test split (not in git)
+app.py            entry file of the Streamlit app
+pages/            the six app pages
+src/              shared code: features, label limits, models (assistant.py), chatbot (chat_*.py)
+code_0X_*.py      data and model scripts, run in order (see Data processing)
+data/             data files (raw/ and processed/ are not in git)
 docs/eda/         charts from the exploratory analysis
-models/           trained models (not in git)
-notebooks/        experiments
+docs/models/      model metrics and charts
+models/           the 4 trained models as joblib files
 ```
-
-# Status
-
-- [x] Project idea and scope
-- [x] Development environment and repository set up
-- [x] Dataset selected
-- [x] Data engineering: cleaning, exploratory analysis, deal-class label
-- [x] Feature engineering and train/test split
-- [ ] Fake data, model development, evaluation and tuning
-- [ ] Streamlit app
-- [ ] Speech integration
