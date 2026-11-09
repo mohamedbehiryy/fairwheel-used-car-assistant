@@ -6,9 +6,9 @@ Each answer is a dict: "kind", "text", "card" and "table". A card is
 import math
 
 from src.assistant import (
-    MAX_KM_PER_YEAR, MODELS_DISAGREE, SIMILAR_MILEAGE, SIMILAR_YEARS, class_from_ratio, dataset_size, estimate_price,
-    final_metric, known_models, load_csv, median_error, offers_for, rate_offer, similar_offers,
-    typical_km_per_year,
+    MAX_KM_PER_YEAR, MODELS_DISAGREE, SIMILAR_MILEAGE, SIMILAR_YEARS, brand_names, class_from_ratio, dataset_size,
+    estimate_price, final_metric, known_models, load_csv, load_lookup, median_error, offers_for, rate_offer,
+    similar_offers, typical_km_per_year,
 )
 from src.features import REFERENCE_YEAR
 from src.labels import GOOD_DEAL_MAX_RATIO, OVERPRICED_MIN_RATIO
@@ -18,6 +18,9 @@ OLD_CAR_YEARS = 13            # for older cars the price error grows a lot (code
 MIN_OFFERS = 10               # fewer offers in a lookup -> rough guide
 ABOUT_EQUAL_POINTS = 3        # two offers closer than 3 % points are about equal
 SUSPICIOUS_RATIO = 0.70       # cheaper cars below 70 % of the fair price: damage or data errors
+BUDGET_SHARE = 0.80           # UC4: offers from 80 % to 100 % of the budget, so the budget is used well
+TOP = 5                       # rows in the UC4 and UC12 tables
+VALUE_AGE = 5                 # UC12: price at 5 years old compared with almost new (at most 1 year old)
 VERDICTS = {"good deal": "That's a good deal.", "fair": "That's a fair price.",
             "overpriced": "That's overpriced."}
 PRICE_CHECK = {"overpriced": "Yes, that's probably too high", "fair": "No, that's fine",
@@ -339,3 +342,103 @@ def average_answer(car, full, assumed):
     numbers = [("Median", euro(median)), ("Middle half", f"{euro(low)} – {euro(high)}"),
                ("Offers", f"{len(offers):,}")]
     return answer(lines, card=make_card(f"{car['model']} · {car['year']}", numbers))
+
+
+def advert_answer(car, full, assumed):
+    """UC7: the offer check of UC1, plus the details FairWheel read from the pasted advert."""
+    read = [car["model"], str(car["year"]), f"{car['mileage']:,} km", f"{car['price']:,} €"]
+    for slot in ["fuel", "transmission"]:
+        if car[slot]:
+            read.append(car[slot])
+    if car["power_kw"]:
+        read.append(f"{car['power_kw']} kW")
+    result = buy_answer(car, full, assumed)
+    result["text"] = f"From the advert I read: {', '.join(read)}.\n\n{result['text']}"
+    return result
+
+
+def budget_answer(car, full, assumed):
+    """UC4: the models with the most real offers from 80 % to 100 % of the budget (from the data, no model)."""
+    budget = car["price"]
+    cars = load_lookup()
+    cars = cars[cars["price_in_euro"].between(BUDGET_SHARE * budget, budget)]
+    # Only cars like the ones the user named, e.g. "an automatic BMW".
+    named = []
+    for slot, column in [("brand", "brand"), ("model", "model"), ("fuel", "fuel_type"),
+                         ("transmission", "transmission_type")]:
+        if car[slot]:
+            cars = cars[cars[column] == car[slot]]
+            named.append(car[slot])
+    if car["brand"]:
+        named[0] = brand_names()[car["brand"]]          # 'bmw' -> 'BMW'
+    prices = f"{euro(BUDGET_SHARE * budget)} to {budget:,} €"
+    if named:
+        prices += f" ({', '.join(named)})"
+    if cars.empty:
+        return answer([f"I can't tell: I have no offers like this from {prices} in my data."])
+    table = []
+    for model, count in cars["model"].value_counts().head(TOP).items():
+        offers = cars[cars["model"] == model]
+        table.append({"Model": model, "Offers": count, "Typical year": int(offers["year"].median()),
+                      "Typical mileage": km(offers["mileage_in_km"].median()),
+                      "Median price": euro(offers["price_in_euro"].median())})
+    text = (f"For {prices} my {REFERENCE_YEAR} data has {len(cars):,} offers. The most offered model is the "
+            f"{table[0]['Model']}: {table[0]['Offers']} offers, typically from {table[0]['Typical year']} with "
+            f"{table[0]['Typical mileage']}.")
+    return answer([text], table=table)
+
+
+def value_brand_answer(car, full, assumed):
+    """UC12: per model, the median price at 5 years old / almost new; a brand gets the median of its models."""
+    cars = load_lookup()
+    new = cars[cars["car_age"] <= 1].groupby("model")["price_in_euro"].agg(["median", "size"])
+    old = cars[cars["car_age"] == VALUE_AGE].groupby("model")["price_in_euro"].agg(["median", "size"])
+    models = new.join(old, lsuffix="_new", rsuffix="_old", how="inner")
+    models = models[(models["size_new"] >= MIN_OFFERS) & (models["size_old"] >= MIN_OFFERS)]
+    models["kept"] = models["median_old"] / models["median_new"]
+    options = load_csv("data/car-options.csv")
+    models["brand"] = models.index.map(options.set_index("model")["brand_name"])
+    brands = models.groupby("brand")["kept"].agg(["median", "size"]).sort_values("median", ascending=False)
+    brands["percent"] = (brands["median"] * 100).round().astype(int)
+    best, worst = brands.index[0], brands.index[-1]
+    lines = [f"In my {REFERENCE_YEAR} data, {best} keeps its value best: a {VALUE_AGE}-year-old {best} costs about "
+             f"{brands.loc[best, 'percent']} % of an almost new one of the same model. {worst} keeps the least "
+             f"({brands.loc[worst, 'percent']} %).",
+             f"I compared {len(models)} models with at least {MIN_OFFERS} offers at both ages, so each brand is "
+             f"compared with its own models."]
+    if car["brand"]:
+        name = brand_names()[car["brand"]]
+        if name in brands.index:
+            place = list(brands.index).index(name) + 1
+            lines.append(f"{name}: about {brands.loc[name, 'percent']} %, place {place} of {len(brands)}.")
+        else:
+            lines.append(f"I can't rate {name}: too few offers at both ages.")
+    table = []
+    for brand, row in brands.head(TOP).iterrows():
+        table.append({"Brand": brand, f"Value after {VALUE_AGE} years": f"{row['percent']} %",
+                      "Models compared": int(row["size"])})
+    return answer(lines, table=table)
+
+
+def fuel_answer(car, full, assumed):
+    """UC13: median price and mileage of the diesel and petrol offers of one model and year (data, no model)."""
+    offers, name, few = year_offers(car)
+    medians, table, notes = {}, [], []
+    for fuel in ["Diesel", "Petrol"]:
+        fuel_offers = offers[offers["fuel_type"] == fuel]
+        if fuel_offers.empty:
+            return answer([f"I can't compare: I have no {fuel.lower()} {name} in my data."])
+        medians[fuel] = fuel_offers["price_in_euro"].median()
+        table.append({"Fuel": fuel, "Offers": len(fuel_offers), "Median price": euro(medians[fuel]),
+                      "Median mileage": km(fuel_offers["mileage_in_km"].median())})
+        if len(fuel_offers) < MIN_OFFERS:
+            notes.append(f"Only {len(fuel_offers)} {fuel.lower()} offers, so treat this as a rough guide.")
+    cheaper = "diesel"
+    if medians["Petrol"] < medians["Diesel"]:
+        cheaper = "petrol"
+    lines = [f"A diesel {name} costs about {euro(medians['Diesel'])} and a petrol one about "
+             f"{euro(medians['Petrol'])} (medians), so the {cheaper} is about "
+             f"{euro(abs(medians['Diesel'] - medians['Petrol']))} cheaper.",
+             f"Diesels have a median of {table[0]['Median mileage']}, petrol cars {table[1]['Median mileage']}. "
+             f"More km also lowers the price."] + notes
+    return answer(lines, table=table)

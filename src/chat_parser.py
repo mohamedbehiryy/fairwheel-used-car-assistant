@@ -15,13 +15,19 @@ ROOT = Path(__file__).resolve().parent.parent
 # ------------------------------------------------------------------ intents
 HELP_PHRASES = ["how do you know", "how sure", "reliable", "how does it work", "how does this work",
                 "how accurate"]
-SELL_PHRASES = ["sell", "selling", "my car", "asking price for my"]
+SELL_PHRASES = ["sell", "selling", "for sale", "my car", "asking price for my"]
 # "worth" counts as selling ("what is my car worth?") only when no price is
 # given: "is it worth 14,000?" is a buyer who checks an offer.
 BUY_PHRASES = ["buy", "buying", "deal", "offer", "they want", "wants"]
 # Checked before "sell" and "buy" and in this order, because they can contain
 # those words ("What should I offer?"). "Quick sale vs max price" is not a comparison.
 TASK_PHRASES = [
+    ("advert", ["advert", "inserat", "anzeige", "erstzulassung", "ez"]),                              # UC7
+    ("value_brand", ["keep its value", "keeps its value", "keep their value", "keeps their value",    # UC12
+                     "holds its value", "hold their value", "loses the least", "lose the least"]),
+    ("fuel_compare", ["diesel or petrol", "petrol or diesel", "diesel vs petrol", "petrol vs diesel",  # UC13
+                      "diesel and petrol", "petrol and diesel"]),
+    ("budget", ["budget", "afford", "what can i buy for", "which car can i buy"]),                     # UC4
     ("negotiate", ["what should i offer", "how much should i offer", "negotiate", "negotiation",  # UC5
                    "haggle", "bargain", "first offer"]),
     ("quick_vs_max", ["quick sale", "sell quickly", "sell fast", "max price", "maximum price",     # UC11
@@ -84,8 +90,11 @@ NUMBER = re.compile(
     r"\s?(km|kms|kilomet\w*|€|euros?|eur|kw|ps|hp)?"
     r"(?![a-z0-9])"
 )
-PRICE_BEFORE = re.compile(r"(€|euros?|eur|for|want|wants|asking|ask|price|pay|paying|costs?|worth)\W*$")
-MILEAGE_BEFORE = re.compile(r"(mileage|odometer|driven|done)\W*$")
+PRICE_BEFORE = re.compile(r"(€|euros?|eur|for|want|wants|asking|ask|price|pay|paying|costs?|worth|preis|budget is"
+                          r"|budget of|budget|up to|under)\W*$")
+MILEAGE_BEFORE = re.compile(r"(mileage|odometer|driven|done|kilometerstand|laufleistung)\W*$")
+# Adverts write the first registration as month/year ("EZ 03/2018"); "HU 05/2025" is a later date.
+MONTH_YEAR = re.compile(r"(?<!\d)(?:0?[1-9]|1[0-2])/((?:19|20)\d\d)(?!\d)")
 YEAR_MIN, YEAR_MAX = 1990, 2030             # wider than the data, so the bot can explain the limits
 # A number without a unit is only taken as mileage or price when it is at
 # least this big; "2 owners" or "2.0 TDI" are neither.
@@ -242,5 +251,10 @@ def extract_car(text, asked=(), fill_order=("mileage", "price")):
         car["brand"] = next((b for b, p in _car_names()[0].items() if p.search(plain)), None)
     car["fuel"] = _find_word(plain, FUEL_WORDS) or ENGINE_LETTERS.get(engine_letter)
     car["transmission"] = _find_word(plain, TRANSMISSION_WORDS)
+    # UC7: of several month/year dates the earliest is the first registration.
+    years = [int(year) for year in MONTH_YEAR.findall(plain)]
+    if years:
+        car["year"] = min(years)
+        plain = MONTH_YEAR.sub(" ", plain)
     _read_numbers(plain, car, asked, fill_order)
     return car

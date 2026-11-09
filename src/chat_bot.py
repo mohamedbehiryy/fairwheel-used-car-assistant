@@ -3,8 +3,9 @@
 The state is a plain dict, so the dialogs can be tested without the app (code_12_test_chat.py).
 """
 from src.chat_answers import (
-    average_answer, buy_answer, cheaper_answer, compare_answer, complete, help_answer, mileage_answer,
-    negotiate_answer, next_year_answer, price_check_answer, quick_vs_max_answer, sell_answer,
+    advert_answer, average_answer, budget_answer, buy_answer, cheaper_answer, compare_answer, complete, fuel_answer,
+    help_answer, mileage_answer, negotiate_answer, next_year_answer, price_check_answer, quick_vs_max_answer,
+    sell_answer, value_brand_answer,
 )
 from src.chat_parser import detect_intent, extract_car
 from src.features import FIRST_YEAR, REFERENCE_YEAR
@@ -14,12 +15,15 @@ OFFER = ["model", "year", "mileage", "price"]
 CAR = ["model", "year", "mileage"]
 # The details each task needs.
 NEEDS = {"buy": OFFER, "cheaper": OFFER, "negotiate": OFFER, "compare": OFFER, "price_check": OFFER,
-         "sell": CAR, "next_year": CAR, "quick_vs_max": CAR, "mileage_check": CAR, "average": ["model", "year"]}
+         "sell": CAR, "next_year": CAR, "quick_vs_max": CAR, "mileage_check": CAR, "average": ["model", "year"],
+         "advert": OFFER, "budget": ["price"], "value_brand": [], "fuel_compare": ["model", "year"]}
 # The function that answers each task (UC3 "compare" needs two cars, see _compare).
 ANSWERS = {"buy": buy_answer, "cheaper": cheaper_answer, "negotiate": negotiate_answer,
            "price_check": price_check_answer, "sell": sell_answer, "next_year": next_year_answer,
-           "quick_vs_max": quick_vs_max_answer, "mileage_check": mileage_answer, "average": average_answer}
-USER_TYPE = {"buy": "buy", "cheaper": "buy", "negotiate": "buy", "compare": "buy",
+           "quick_vs_max": quick_vs_max_answer, "mileage_check": mileage_answer, "average": average_answer,
+           "advert": advert_answer, "budget": budget_answer, "value_brand": value_brand_answer,
+           "fuel_compare": fuel_answer}
+USER_TYPE = {"buy": "buy", "cheaper": "buy", "negotiate": "buy", "compare": "buy", "advert": "buy",
              "sell": "sell", "next_year": "sell", "price_check": "sell", "quick_vs_max": "sell"}
 # Follow-up buttons of a buyer or seller: (text sent when clicked, task it starts).
 FOLLOW_UPS = {
@@ -34,6 +38,7 @@ QUESTION_PARTS = {
     "year": "the year of first registration",
     "mileage": "the mileage in km",
     "price": "the asking price",
+    "budget": "your budget",
 }
 EXAMPLE = "Golf 2018, 60,000 km, 16,000 €"
 GREETING = f"Hi, I'm FairWheel. Tell me about a car you want to buy or sell, like: {EXAMPLE}"
@@ -100,6 +105,8 @@ def reply(state, text):
     state["asked"] = []
     if task == "compare":
         return _say(state, _compare(state))
+    if "model" not in NEEDS[task]:          # UC4 and UC12 are about many cars, so nothing is assumed
+        return _say(state, ANSWERS[task](car, None, None))
     full, assumed = complete(car)
     return _say(state, _with_follow_ups(ANSWERS[task](car, full, assumed), task))
 
@@ -150,6 +157,8 @@ def _ask(state, car, slots, lead=""):
             lead = f"Got it: {_summary(car)}."
     parts = []
     for slot in slots:
+        if slot == "price" and state["task"] == "budget":
+            slot = "budget"
         parts.append(QUESTION_PARTS[slot])
     state["asked"] = slots
     state["question"] = f"Could you tell me {' and '.join(parts)}?"

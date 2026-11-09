@@ -120,6 +120,35 @@ check(kinds(answers) == ["answer", "ask"], "another model -> new car, the Golf's
 answers = run_dialog("Another brand", [GOLF, "I want to sell my BMW"])
 check(kinds(answers) == ["answer", "ask"] and "Golf" not in answers[1]["text"], "another brand -> new car, the Golf is not kept")
 
+# UC4: cars that fit my budget
+answers = run_dialog("UC4 budget", ["What can I buy for 10,000 €?"])
+check(kinds(answers) == ["answer"] and 1 <= len(answers[0]["table"]) <= 5, "UC4 table of the most offered models")
+answers = run_dialog("UC4 asks for the budget", ["What can I afford?", "12,000"])
+check(kinds(answers) == ["ask", "answer"] and "your budget" in answers[0]["text"], "UC4 asks for the budget")
+
+# UC7: paste an advert text (German style: "EZ 03/2018", "60.000 km", "Preis: 16.900 €")
+ADVERT = ("Here is an advert: VW Golf 1.5 TSI, EZ 03/2018, HU 05/2025, 60.000 km, Benzin, Automatik, "
+          "110 kW (150 PS), Preis: 16.900 € VB")
+answers = run_dialog("UC7 advert", [ADVERT])
+check(kinds(answers) == ["answer"] and answers[0]["card"]["verdict"] is not None, "UC7 verdict from one advert")
+check("2018, 60,000 km, 16,900 €" in answers[0]["text"], "UC7 reads the first registration, not the HU date")
+# "listing my car for sale" is a seller (UC8), not an advert to check (UC7).
+answers = run_dialog("Seller, not advert", ["I'm listing my car for sale, BMW 320d 2016, 128,000 km"])
+check(kinds(answers) == ["answer"] and "Fair price" in dict(answers[0]["card"]["numbers"]), "for sale -> sell answer")
+
+# UC12: brand that keeps its value best
+answers = run_dialog("UC12 best brand", ["Which brand keeps its value best?"])
+check(kinds(answers) == ["answer"] and len(answers[0]["table"]) == 5, "UC12 table of the best brands")
+answers = run_dialog("UC12 one brand", ["Does BMW keep its value?"])
+check("BMW: about" in answers[0]["text"], "UC12 place of the named brand")
+
+# UC13: diesel vs petrol prices
+answers = run_dialog("UC13 fuel", ["Is a 2018 Golf cheaper as diesel or petrol?"])
+fuels = [row["Fuel"] for row in answers[0]["table"]]
+check(kinds(answers) == ["answer"] and fuels == ["Diesel", "Petrol"], "UC13 one row per fuel")
+answers = run_dialog("UC13 asks for the year", ["Diesel or petrol for a BMW 320?", "2016"])
+check(kinds(answers) == ["ask", "answer"], "UC13 asks for the year")
+
 # UC16: voice. A transcript goes through the same reply() as typed text. Google writes
 # it without commas ("128000 km"), so this is the real form of a spoken message.
 typed = run_dialog("UC16 typed", [SELLER])
