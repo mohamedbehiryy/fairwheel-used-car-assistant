@@ -6,6 +6,7 @@ Run with: .venv/bin/python code_12_test_chat.py
 import logging
 
 from src.chat_bot import SORRY, new_state, reply
+from src.voice import text_to_speech
 
 # Without a running app Streamlit warns about its cache; not important here.
 logging.getLogger("streamlit").setLevel(logging.ERROR)
@@ -118,5 +119,12 @@ answers = run_dialog("Another model", [GOLF, "What about an Astra 2016?"])
 check(kinds(answers) == ["answer", "ask"], "another model -> new car, the Golf's mileage and price are not kept")
 answers = run_dialog("Another brand", [GOLF, "I want to sell my BMW"])
 check(kinds(answers) == ["answer", "ask"] and "Golf" not in answers[1]["text"], "another brand -> new car, the Golf is not kept")
+
+# UC16: voice. A transcript goes through the same reply() as typed text. Google writes
+# it without commas ("128000 km"), so this is the real form of a spoken message.
+typed = run_dialog("UC16 typed", [SELLER])
+heard = run_dialog("UC16 transcript", ["I want to sell my BMW 320d 2016 automatic 128000 km"])
+check(typed[0]["text"] == heard[0]["text"], "UC16 transcript -> same answer as typed text")
+check(len(text_to_speech("hello") or b"") > 0, "UC16 text_to_speech gives audio bytes")
 
 print(f"\nAll {passed} checks passed.")
