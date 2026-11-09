@@ -85,9 +85,10 @@ def reply(state, text):
             return _say(state, {"kind": "ask", "text": "Sorry, I didn't get that. " + state["question"]})
         return _say(state, {"kind": "sorry", "text": SORRY})
     # Another brand or model is another car: forget the details of the old one.
+    # A budget question (UC4) also forgets them: only the cars named in it count.
     new_model = "model" in found and car["model"] is not None and found["model"] != car["model"]
     new_brand = "brand" in found and car["brand"] is not None and found["brand"] != car["brand"]
-    if new_model or new_brand:
+    if new_model or new_brand or intent == "budget":
         for slot in SLOTS:
             car[slot] = None
     car.update(found)

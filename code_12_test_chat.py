@@ -125,6 +125,9 @@ answers = run_dialog("UC4 budget", ["What can I buy for 10,000 €?"])
 check(kinds(answers) == ["answer"] and 1 <= len(answers[0]["table"]) <= 5, "UC4 table of the most offered models")
 answers = run_dialog("UC4 asks for the budget", ["What can I afford?", "12,000"])
 check(kinds(answers) == ["ask", "answer"] and "your budget" in answers[0]["text"], "UC4 asks for the budget")
+answers = run_dialog("UC4 after a Golf check", [GOLF, "What can I buy for 10,000 €?"])
+models = [row["Model"] for row in answers[1]["table"]]
+check(len(models) > 1 and "(" not in answers[1]["text"], "UC4 ignores the Golf from before: many models, no filter")
 
 # UC7: paste an advert text (German style: "EZ 03/2018", "60.000 km", "Preis: 16.900 €")
 ADVERT = ("Here is an advert: VW Golf 1.5 TSI, EZ 03/2018, HU 05/2025, 60.000 km, Benzin, Automatik, "

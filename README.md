@@ -12,6 +12,7 @@ Buyers of used cars in Germany often cannot tell if an offer has a fair price, a
 FairWheel helps both: a regression model estimates the fair price of a car, and a classification model rates an offer as good deal, fair or overpriced compared with similar cars.
 Both models are trained on 128,916 real AutoScout24 offers from 2023.
 The Streamlit app has six pages: a rule-based chatbot, a buyer page, a seller page, a real-data page, a fake-data page and an About page.
+The chatbot answers 15 kinds of questions for buyers and sellers, for example if an offer is a good deal, what to ask for a car, which cars fit a budget or which brand keeps its value best.
 Voice input and output are planned.
 
 Course: Assistance Systems, Prof. Dr.-Ing. Udo Garmann, Deggendorf Institute of Technology (THD), WS 26/27
@@ -84,6 +85,28 @@ The app opens in the browser on the Chat page.
 ## Screencast
 
 Will be added for the final submission.
+
+## What you can ask the chatbot
+
+Type a message or click a button. The details of each use case are on the [Use Cases](https://mygit.th-deg.de/mb06986/assistant-project-mohamedbehiry/-/wikis/Use-Cases) page of the Wiki.
+
+| Use case | Example |
+|---|---|
+| UC1 Check an offer | `Golf 2014, 110,000 km, automatic, 14,000` |
+| UC2 Cheaper similar cars | button "Cheaper similar cars" after a check |
+| UC3 Compare two offers | button "Compare with another offer" after a check |
+| UC4 Cars that fit my budget | `What can I buy for 10,000 €?` |
+| UC5 What to offer | button "What should I offer?" after a check |
+| UC6 Is the mileage normal? | `Is 110,000 km normal for a 2014 Golf?` |
+| UC7 Check a pasted advert | paste the advert text, for example with `EZ 03/2018, 60.000 km, Preis: 16.900 €` |
+| UC8 Fair price for my car | `I want to sell my BMW 320d, 2016, automatic, 128,000 km` |
+| UC9 Value next year | button "Value next year" after UC8 |
+| UC10 Is my price too high? | button "Is my price too high?" after UC8 |
+| UC11 Quick sale vs max price | button "Quick sale vs max price" after UC8 |
+| UC12 Brand that keeps its value | `Which brand keeps its value best?` |
+| UC13 Diesel or petrol | `Is a 2018 Golf cheaper as diesel or petrol?` |
+| UC14 Average price | `What does a 2018 Golf cost on average?` |
+| UC15 How FairWheel works | button "How does this work?" |
 
 ## Lena, the buyer: check an offer and find cheaper cars (UC1 -> UC2)
 
