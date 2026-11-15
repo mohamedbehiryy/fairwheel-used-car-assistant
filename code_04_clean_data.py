@@ -1,11 +1,9 @@
 """First cleaning pass of the raw used-car dataset.
 
-Reads data/raw/data.csv (never changes it) and writes data/processed/cars_clean.csv.
+Reads data/original-data.csv (never changes it) and writes data/cleaned-data.csv.
 After each step it prints: step name | rows removed | rows left.
 Run with: .venv/bin/python code_04_clean_data.py
 """
-import os
-
 import numpy as np
 import pandas as pd
 
@@ -22,7 +20,7 @@ MILEAGE_MIN, MILEAGE_MAX = 0, 1_000_000
 POWER_KW_MIN, POWER_KW_MAX = 20, 800
 
 # The first column of the CSV is a saved row index without a name.
-df = pd.read_csv("data/raw/data.csv", index_col=0, low_memory=False)
+df = pd.read_csv("data/original-data.csv", index_col=0, low_memory=False)
 print(f"{'Start':40} | removed {0:>7,} | left {len(df):>7,}")
 
 # Step 1: an exact duplicate is the same offer listed twice; it would be counted
@@ -97,8 +95,7 @@ print()
 
 # Step 7: save the cleaned data as the input for the next steps. The original
 # row index is kept so every row can be traced back to the raw file.
-os.makedirs("data/processed", exist_ok=True)
-df.to_csv("data/processed/cars_clean.csv")
-print(f"{'7. Save data/processed/cars_clean.csv':40} | removed {0:>7,} | left {len(df):>7,}")
+df.to_csv("data/cleaned-data.csv")
+print(f"{'7. Save data/cleaned-data.csv':40} | removed {0:>7,} | left {len(df):>7,}")
 print("\nFinal shape:", df.shape)
 print(f"New median price: {df['price_in_euro'].median():,.0f} EUR")

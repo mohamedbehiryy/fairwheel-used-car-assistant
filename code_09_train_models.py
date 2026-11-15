@@ -8,7 +8,7 @@ All models are trained on the real training cars and checked on the same real
 test cars. Linear Regression and Naive Bayes are the recommended starting
 points; gradient boosting is tried as a stronger model.
 
-Reads data/processed/train.csv and test.csv, writes docs/models/model_comparison.csv.
+Reads data/transformed-data.csv, writes docs/models/model_comparison.csv.
 Run with: .venv/bin/python code_09_train_models.py
 """
 import time
@@ -31,9 +31,10 @@ from src.features import (
 SEED = 42
 Path("docs/models").mkdir(parents=True, exist_ok=True)
 
-train = pd.read_csv("data/processed/train.csv", index_col=0, low_memory=False)
-test = pd.read_csv("data/processed/test.csv", index_col=0, low_memory=False)
-print(f"Train: {len(train):,} real cars | Test: {len(test):,} real cars")
+data = pd.read_csv("data/transformed-data.csv", index_col=0, low_memory=False)
+train = data[data["split"] == "train"].drop(columns="split")
+test = data[data["split"] == "test"].drop(columns="split")
+print(f"Train:{len(train):,} real cars | Test: {len(test):,} real cars")
 
 
 def regression_scores(name, predicted_log_price, seconds):
@@ -50,7 +51,7 @@ def regression_scores(name, predicted_log_price, seconds):
 
 
 def classification_scores(name, predicted_class, seconds):
-    """Accuracy alone is misleading with 54 % 'fair' cars, so macro F1 is shown too
+    """Accuracy alone is misleading because most cars are 'fair', so macro F1 is shown too
     (the average F1 of the three classes, every class counts the same)."""
     return {
         "task": "classification", "model": name,

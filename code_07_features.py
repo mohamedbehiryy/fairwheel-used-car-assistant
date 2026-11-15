@@ -1,7 +1,7 @@
 """Feature engineering and train/test split for the labelled used-car data.
 
-Reads data/processed/cars_labeled.csv and writes data/processed/train.csv and
-data/processed/test.csv.
+Reads data/labelled-data.csv and writes data/transformed-data.csv (all cars with
+the new attributes and a column "split" = train or test).
 Run with: .venv/bin/python code_07_features.py
 """
 import numpy as np
@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split
 
 from src.features import CATEGORICAL_FEATURES, NUMERIC_FEATURES, add_features, build_preprocessor
 
-df = pd.read_csv("data/processed/cars_labeled.csv", index_col=0, low_memory=False)
+df = pd.read_csv("data/labelled-data.csv", index_col=0, low_memory=False)
 print("Rows loaded:", len(df))
 
 # Step 1: add the new features (car_age, km_per_year, grouped fuel types).
@@ -62,8 +62,9 @@ print("\n5. Columns not used as features:")
 for col, why in not_used.items():
     print(f"   {col}: {why}")
 
-# Step 6: save the split, so every later model uses exactly the same train
-# and test cars. The original row index is kept for tracing back.
-train.to_csv("data/processed/train.csv")
-test.to_csv("data/processed/test.csv")
-print(f"\n6. Saved data/processed/train.csv {train.shape} and data/processed/test.csv {test.shape}")
+# Step 6: save all cars in one file. The column "split" keeps the train/test
+# split, so every later model uses exactly the same train and test cars.
+# The original row index is kept for tracing back.
+transformed = pd.concat([train.assign(split="train"), test.assign(split="test")])
+transformed.to_csv("data/transformed-data.csv")
+print(f"\n6. Saved data/transformed-data.csv {transformed.shape}: train {len(train):,} | test {len(test):,}")

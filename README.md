@@ -50,8 +50,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-The app only needs the files that are already in the repository.
-To run the data scripts again, download the dataset (see *Data*) and save it as `data/raw/data.csv`.
+All data files, including the original Kaggle file, are in the repository, so the app and the data scripts work without a download.
 
 # Data
 
@@ -60,17 +59,22 @@ https://www.kaggle.com/datasets/wspirat/germany-used-cars-dataset-2023
 
 Licence: CC0: Public Domain
 
-Files in `data/`:
+Files in `data/`, in the order they are made:
 
-- `data/raw/data.csv`: the original Kaggle file, 251,079 offers (not in git, download it from Kaggle)
-- `data/processed/cars_clean.csv`: the cleaned offers, 241,526 rows (not in git, made by `code_04_clean_data.py`)
-- `data/processed/cars_labeled.csv`: the cleaned offers with a deal class, 161,145 rows (not in git, made by `code_06_create_label.py`)
-- `data/processed/train.csv` and `data/processed/test.csv`: the 80/20 split, 128,916 and 32,229 rows (not in git, made by `code_07_features.py`)
-- `data/fake-data.csv`: 14,653 generated (fake) offers (made by `code_08_fake_data.py`)
-- `data/real-data-sample.csv`: 5,000 random real training offers for the real-data page (made by `code_11_app_data.py`)
-- `data/car-options.csv`: the 486 brand/model combinations with at least 20 training offers and their typical values, for the input widgets and the chatbot (made by `code_11_app_data.py`)
-- `data/lookup-cars.csv.gz`: 226,164 cleaned real offers of these models, for the chatbot lookups (made by `code_11_app_data.py`)
-- `data/dataset-sizes.csv`: the number of real training, real test and fake cars, shown in the app (made by `code_11_app_data.py`)
+| File | Rows | What it contains | Made by |
+|---|---|---|---|
+| `original-data.csv` | 251,079 | the original Kaggle file, unchanged | download from Kaggle |
+| `cleaned-data.csv` | 241,526 | the offers after cleaning (no duplicates, no shifted rows, plausible values) | `code_04_clean_data.py` |
+| `labelled-data.csv` | 161,145 | the cleaned offers that have a deal class (good deal, fair, overpriced), with the mileage and power bands | `code_06_create_label.py` |
+| `transformed-data.csv` | 161,145 | the labelled offers plus `car_age`, `km_per_year` and `log_price`, and a column `split` (128,916 train, 32,229 test) | `code_07_features.py` |
+| `fake-data.csv` | 14,653 | generated (fake) offers made from the real training offers | `code_08_fake_data.py` |
+| `augmented-data.csv` | 143,569 | the real training offers plus the fake offers (column `is_fake`), the data the "with fake" models are trained on | `code_08_fake_data.py` |
+| `real-data-sample.csv` | 5,000 | random real training offers for the real-data page | `code_11_app_data.py` |
+| `car-options.csv` | 486 | the brand/model combinations with at least 20 training offers and their typical values, for the input widgets and the chatbot | `code_11_app_data.py` |
+| `lookup-cars.csv.gz` | 226,164 | the cleaned real offers of these models, for the chatbot lookups | `code_11_app_data.py` |
+| `dataset-sizes.csv` | 3 | the number of real training, real test and fake cars, shown in the app | `code_11_app_data.py` |
+
+The one-hot encoding and scaling are not stored as a file: they are done inside the scikit-learn pipeline and saved with the models in `models/`.
 
 # Basic Usage
 
@@ -151,11 +155,11 @@ The scripts are run in this order from the project folder:
 python code_01_check_env.py           # checks the environment and tests text-to-speech
 python code_02_data_overview.py       # overview and quality check of the raw data
 python code_03_condition_keywords.py  # feasibility check for a condition class
-python code_04_clean_data.py          # cleaning -> data/processed/cars_clean.csv
+python code_04_clean_data.py          # cleaning -> data/cleaned-data.csv
 python code_05_eda.py                 # charts -> docs/eda/
-python code_06_create_label.py        # deal class -> data/processed/cars_labeled.csv
-python code_07_features.py            # features and split -> data/processed/train.csv, test.csv
-python code_08_fake_data.py           # fake data -> data/fake-data.csv
+python code_06_create_label.py        # deal class -> data/labelled-data.csv
+python code_07_features.py            # new attributes and split -> data/transformed-data.csv
+python code_08_fake_data.py           # fake data -> data/fake-data.csv, data/augmented-data.csv
 python code_09_train_models.py        # baselines and first models -> docs/models/model_comparison.csv
 python code_10_tune_evaluate.py       # tuning, final models -> models/*.joblib, docs/models/
 python code_11_app_data.py            # small data files for the app -> data/
@@ -179,7 +183,7 @@ app.py            entry file of the Streamlit app
 pages/            the six app pages
 src/              shared code: features, label limits, models (assistant.py), chatbot (chat_*.py)
 code_0X_*.py      data and model scripts, run in order (see Data processing)
-data/             data files (raw/ and processed/ are not in git)
+data/             data files (see Data)
 docs/eda/         charts from the exploratory analysis
 docs/models/      model metrics and charts
 models/           the 4 trained models as joblib files

@@ -8,7 +8,7 @@
 3. Error analysis: where are the models weak? Charts for the Wiki.
 4. The four models are saved as joblib files for the Streamlit app.
 
-Reads data/processed/train.csv, test.csv and data/fake-data.csv.
+Reads data/transformed-data.csv and data/augmented-data.csv.
 Writes models/*.joblib, docs/models/*.csv and docs/models/*.png.
 Run with: .venv/bin/python code_10_tune_evaluate.py   (takes a few minutes)
 """
@@ -40,11 +40,12 @@ CLASSES = ["good deal", "fair", "overpriced"]
 Path("models").mkdir(exist_ok=True)
 Path("docs/models").mkdir(parents=True, exist_ok=True)
 
-train = pd.read_csv("data/processed/train.csv", index_col=0, low_memory=False)
-test = pd.read_csv("data/processed/test.csv", index_col=0, low_memory=False)
-fake = pd.read_csv("data/fake-data.csv", low_memory=False)
-train_with_fake = pd.concat([train, fake.drop(columns="is_fake")], ignore_index=True)
-print(f"Train real: {len(train):,} | fake: {len(fake):,} | real + fake: {len(train_with_fake):,} "
+data = pd.read_csv("data/transformed-data.csv", index_col=0, low_memory=False)
+train = data[data["split"] == "train"].drop(columns="split")
+test = data[data["split"] == "test"].drop(columns="split")
+augmented = pd.read_csv("data/augmented-data.csv", low_memory=False)
+train_with_fake = augmented.drop(columns="is_fake")
+print(f"Train real: {len(train):,} | fake: {augmented['is_fake'].sum():,} | real + fake: {len(train_with_fake):,} "
       f"| Test (real only): {len(test):,}")
 
 # The settings that are tried. learning_rate = how big each correction step is,

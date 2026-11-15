@@ -1,6 +1,6 @@
 """Exploratory data analysis (EDA) of the cleaned used-car dataset.
 
-Reads data/processed/cars_clean.csv and saves the charts as PNG files to docs/eda/.
+Reads data/cleaned-data.csv and saves the charts as PNG files to docs/eda/.
 Run with: .venv/bin/python code_05_eda.py
 """
 import os
@@ -37,7 +37,7 @@ plt.rcParams.update({
 # Thousands separators (e.g. 20,000) instead of 2e4 or 10^4 on the axes.
 thousands = FuncFormatter(lambda v, _: f"{v:,.0f}")
 
-df = pd.read_csv("data/processed/cars_clean.csv", index_col=0, low_memory=False)
+df = pd.read_csv("data/cleaned-data.csv", index_col=0, low_memory=False)
 os.makedirs(OUT_DIR, exist_ok=True)
 saved = []
 print("Rows loaded:", len(df))

@@ -1,10 +1,10 @@
 """Feasibility check for the condition class (good / medium / bad).
 Counts damage words and good-condition words in offer_description.
-Read-only: it only reads data/raw/data.csv and prints counts."""
+Read-only: it only reads data/original-data.csv and prints counts."""
 import re
 import pandas as pd
 
-df = pd.read_csv("data/raw/data.csv", low_memory=False)
+df = pd.read_csv("data/original-data.csv", low_memory=False)
 text = df["offer_description"].fillna("").astype(str).str.lower()
 
 print("Rows:", len(df))

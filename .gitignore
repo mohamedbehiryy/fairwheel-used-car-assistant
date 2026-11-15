@@ -11,7 +11,8 @@ __pycache__/
 # Jupyter notebook autosave checkpoints
 .ipynb_checkpoints/
 
-# Raw datasets (large / possibly licensed; download separately)
+# All data files in data/ are committed (course requirement; the Kaggle data is
+# CC0). The old folders of the first version are not used any more.
 data/raw/
 data/processed/
 

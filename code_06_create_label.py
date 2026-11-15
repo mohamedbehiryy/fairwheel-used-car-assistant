@@ -2,7 +2,7 @@
 
 Every car is compared with the median price of very similar cars (same brand,
 model, year, mileage band, fuel type, transmission and power band).
-Reads data/processed/cars_clean.csv and writes data/processed/cars_labeled.csv.
+Reads data/cleaned-data.csv and writes data/labelled-data.csv.
 Run with: .venv/bin/python code_06_create_label.py
 """
 import numpy as np
@@ -20,7 +20,7 @@ MIN_GROUP_SIZE = 5
 RATIO_MIN = 0.5
 RATIO_MAX = 2.0
 
-df = pd.read_csv("data/processed/cars_clean.csv", index_col=0, low_memory=False)
+df = pd.read_csv("data/cleaned-data.csv", index_col=0, low_memory=False)
 print("Rows loaded:", len(df))
 
 # Step 1: mileage is a number, so almost no two cars share the same value.
@@ -106,5 +106,5 @@ for cls in ["good deal", "fair", "overpriced"]:
 
 # Step 8: save only the labelled cars; they are the training data for the
 # deal classifier. The original row index is kept for tracing back.
-df.to_csv("data/processed/cars_labeled.csv")
-print("\n8. Saved data/processed/cars_labeled.csv, shape:", df.shape)
+df.to_csv("data/labelled-data.csv")
+print("\n8. Saved data/labelled-data.csv, shape:", df.shape)

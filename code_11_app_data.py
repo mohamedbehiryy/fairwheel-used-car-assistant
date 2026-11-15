@@ -1,7 +1,7 @@
 """Small data files for the Streamlit app.
 
-data/processed/ is not in git, so the app cannot read it. This script makes two
-small files from data/processed/train.csv that are stored in git:
+The pipeline files in data/ are big, so the app does not read them. This script
+makes small files from the train part of data/transformed-data.csv:
 - data/car-options.csv: every brand/model with at least 20 offers and its
   typical year, mileage, power, fuel type and transmission (the default values
   of the input form in the app)
@@ -26,7 +26,8 @@ SAMPLE_COLUMNS = [
     "fuel_type", "transmission_type", "color", "price_in_euro", "deal_class",
 ]
 
-train = pd.read_csv("data/processed/train.csv", index_col=0, low_memory=False)
+data = pd.read_csv("data/transformed-data.csv", index_col=0, low_memory=False)
+train = data[data["split"] == "train"].drop(columns="split")
 print("Real training cars:", len(train))
 
 # Step 1: one row per brand/model with typical values. The median is used for
@@ -79,7 +80,7 @@ for col in ["fuel_type", "transmission_type", "color"]:
 # Step 4: the app tells the user how many cars the models learned from and
 # were tested on. These numbers change whenever the data is rebuilt, so they
 # are saved here instead of being typed into the app.
-test = pd.read_csv("data/processed/test.csv", index_col=0, low_memory=False)
+test = data[data["split"] == "test"]
 fake = pd.read_csv("data/fake-data.csv", low_memory=False)
 sizes = pd.DataFrame({
     "data set": ["real training cars", "real test cars", "fake cars"],
@@ -96,7 +97,7 @@ print(sizes.to_string(index=False))
 # compressed (13 MB as plain CSV, about 2 MB as .csv.gz; pandas reads both).
 LOOKUP_COLUMNS = ["brand", "model", "year", "mileage_in_km", "price_in_euro", "fuel_type",
                   "transmission_type", "power_kw"]
-clean = pd.read_csv("data/processed/cars_clean.csv", index_col=0, low_memory=False)
+clean = pd.read_csv("data/cleaned-data.csv", index_col=0, low_memory=False)
 lookup = clean[clean["model"].isin(options["model"])][LOOKUP_COLUMNS].copy()
 lookup["price_in_euro"] = lookup["price_in_euro"].round().astype(int)
 lookup.to_csv("data/lookup-cars.csv.gz", index=False)

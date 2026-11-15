@@ -1,12 +1,12 @@
 """Quick overview of the raw used-car dataset.
 
-Reads data/raw/data.csv and prints facts for the Wiki's Dataset page.
+Reads data/original-data.csv and prints facts for the Wiki's Dataset page.
 It only reads the file and never changes it.
 """
 import pandas as pd
 
 # The first column of the CSV is a saved row index without a name.
-df = pd.read_csv("data/raw/data.csv", index_col=0)
+df = pd.read_csv("data/original-data.csv", index_col=0)
 
 print("Rows, columns:", df.shape)
 

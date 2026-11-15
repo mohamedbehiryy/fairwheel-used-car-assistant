@@ -6,9 +6,12 @@ exists. Year, mileage, colour, registration month and price are then changed
 randomly in a realistic way. The test part is never used here, so the models are
 always checked on real cars only.
 
-Reads data/processed/train.csv and writes data/fake-data.csv.
+Reads the train part of data/transformed-data.csv and writes data/fake-data.csv and
+data/augmented-data.csv (the real training cars plus the fake cars).
 Run with: .venv/bin/python code_08_fake_data.py
 """
+from datetime import date
+
 import numpy as np
 import pandas as pd
 from faker import Faker
@@ -16,8 +19,14 @@ from faker import Faker
 from src.features import REFERENCE_YEAR, add_features
 from src.labels import GOOD_DEAL_MAX_RATIO, OVERPRICED_MIN_RATIO
 
-N_FAKE = 20_000          # about 13 % of the 158,400 real training cars
+# Fake cars drawn, a small share of the real training cars (step 2). Fewer are kept:
+# step 8 drops cars without a group of enough real cars (no reliable reference
+# price) and cars with an implausible price ratio. The script prints both numbers.
+N_FAKE = 20_000
 SEED = 42                # same fake data on every run
+# Faker picks a random date up to "today", so the month would change from day to
+# day. A fixed end date (the end of the data year) gives the same months on every run.
+MONTH_END_DATE = date(2023, 12, 31)
 
 # Same label rules as code_06_create_label.py.
 MIN_GROUP_SIZE = 5
@@ -33,7 +42,8 @@ rng = np.random.default_rng(SEED)
 fake = Faker("de_DE")
 Faker.seed(SEED)
 
-train = pd.read_csv("data/processed/train.csv", index_col=0, low_memory=False)
+data = pd.read_csv("data/transformed-data.csv", index_col=0, low_memory=False)
+train = data[data["split"] == "train"].drop(columns="split")
 print("Real training cars:", len(train))
 
 # Step 1: how much value does a car lose per year? Taken from the real data:
@@ -74,7 +84,7 @@ fake_cars["price_in_euro"] = np.round(
 # offer description from Faker.
 colour_shares = train["color"].value_counts(normalize=True)
 fake_cars["color"] = rng.choice(colour_shares.index, size=N_FAKE, p=colour_shares.to_numpy())
-fake_cars["registration_date"] = [f"{fake.month()}/{y}" for y in fake_cars["year"]]
+fake_cars["registration_date"] = [f"{fake.date('%m', end_datetime=MONTH_END_DATE)}/{y}" for y in fake_cars["year"]]
 fake_cars["power_ps"] = np.round(fake_cars["power_kw"] * 1.35962).astype(int)
 fake_cars["offer_description"] = [
     f"{m} {fake.word().capitalize()} Edition" for m in fake_cars["model"]
@@ -137,7 +147,13 @@ print("\n   Three example fake cars:")
 show = ["brand", "model", "year", "mileage_in_km", "power_kw", "fuel_type", "price_in_euro", "deal_class"]
 print(fake_cars[show].head(3).to_string(index=False))
 
-# Step 10: save with the same columns as train.csv plus is_fake.
+# Step 10: save with the same columns as the training cars plus is_fake.
 fake_cars = fake_cars[list(train.columns) + ["is_fake"]]
 fake_cars.to_csv("data/fake-data.csv", index=False)
 print(f"\n10. Saved data/fake-data.csv, shape: {fake_cars.shape}")
+
+# Step 11: the real training cars plus the fake cars, the data the "with fake"
+# models in code_10 are trained on.
+augmented = pd.concat([train.assign(is_fake=False), fake_cars], ignore_index=True)
+augmented.to_csv("data/augmented-data.csv", index=False)
+print(f"\n11. Saved data/augmented-data.csv, shape: {augmented.shape}")
