@@ -13,7 +13,7 @@ FairWheel helps both: a regression model estimates the fair price of a car, and 
 Both models are trained on 128,916 real AutoScout24 offers from 2023.
 The Streamlit app has six pages: a rule-based chatbot, a buyer page, a seller page, a real-data page, a fake-data page and an About page.
 The chatbot answers 15 kinds of questions for buyers and sellers, for example if an offer is a good deal, what to ask for a car, which cars fit a budget or which brand keeps its value best.
-Voice input and output are planned.
+The user can also speak to the chatbot, and it can read its answers aloud.
 
 Course: Assistance Systems, Prof. Dr.-Ing. Udo Garmann, Deggendorf Institute of Technology (THD), WS 26/27
 
@@ -107,6 +107,17 @@ Type a message or click a button. The details of each use case are on the [Use C
 | UC13 Diesel or petrol | `Is a 2018 Golf cheaper as diesel or petrol?` |
 | UC14 Average price | `What does a 2018 Golf cost on average?` |
 | UC15 How FairWheel works | button "How does this work?" |
+| UC16 Voice | click the microphone under the chat and say, for example, "What does a 2018 Golf cost on average?" |
+
+## Voice
+
+1. Click the microphone under the chat ("Speak your question"). The first time, the browser asks for access to the microphone: click "Allow".
+2. Speak, then stop the recording. Your words appear in the chat and the bot answers.
+3. Switch on "Read answers aloud" in the sidebar to hear the answers.
+
+The recording goes to Google speech recognition, so voice input needs an internet connection.
+The recognised words go through the same `reply()` function as typed text, so every use case works by voice, and typing always works as a fallback.
+pyttsx3 reads the answers aloud (`src/voice.py`). On macOS it needs two small fixes, which are explained on the [Streamlit app](https://mygit.th-deg.de/mb06986/assistant-project-mohamedbehiry/-/wikis/Streamlit-App) page of the Wiki.
 
 ## Lena, the buyer: check an offer and find cheaper cars (UC1 -> UC2)
 
@@ -149,6 +160,7 @@ python code_09_train_models.py        # baselines and first models -> docs/model
 python code_10_tune_evaluate.py       # tuning, final models -> models/*.joblib, docs/models/
 python code_11_app_data.py            # small data files for the app -> data/
 python code_12_test_chat.py           # tests of the chatbot dialogs
+python code_14_voice_test.py          # microphone test: speak for 5 seconds, see the text, hear the answer
 ```
 
 | Step | Result |
