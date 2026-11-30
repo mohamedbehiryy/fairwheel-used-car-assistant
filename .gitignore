@@ -29,3 +29,11 @@ data/processed/
 # Personal VS Code settings
 .vscode/
 
+
+# Large data files (about 165 MB). They are not in the repository: download the
+# Kaggle file and rebuild the others with the scripts (see README, "Rebuild the data").
+data/original-data.csv
+data/cleaned-data.csv
+data/labelled-data.csv
+data/transformed-data.csv
+data/augmented-data.csv

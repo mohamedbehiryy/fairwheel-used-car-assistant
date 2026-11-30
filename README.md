@@ -1,10 +1,8 @@
-Behiry, Mohamed
+# FairWheel – Used-Car Deal Assistant
 
-FairWheel – Used-Car Deal Assistant
+Course project for Assistance Systems, Technische Hochschule Deggendorf, Prof. Dr.-Ing. Udo Garmann, WS 2026/27. Solo project by Mohamed Behiry. Built with AI-assisted development (Claude Code).
 
-https://mygit.th-deg.de/mb06986/assistant-project-mohamedbehiry
-
-https://mygit.th-deg.de/mb06986/assistant-project-mohamedbehiry/-/wikis/home
+Full project documentation: [docs/wiki](docs/wiki/Home.md)
 
 # Project description
 
@@ -14,8 +12,6 @@ Both models are trained on 128,916 real AutoScout24 offers from 2023.
 The Streamlit app has six pages: a rule-based chatbot, a buyer page, a seller page, a real-data page, a fake-data page and an About page.
 The chatbot answers 15 kinds of questions for buyers and sellers, for example if an offer is a good deal, what to ask for a car, which cars fit a budget or which brand keeps its value best.
 The user can also speak to the chatbot, and it can read its answers aloud.
-
-Course: Assistance Systems, Prof. Dr.-Ing. Udo Garmann, Deggendorf Institute of Technology (THD), WS 26/27
 
 # Installation
 
@@ -43,14 +39,15 @@ Python libraries (the same versions are pinned in `requirements.txt`):
 ## Setup
 
 ```bash
-git clone https://mygit.th-deg.de/mb06986/assistant-project-mohamedbehiry.git
-cd assistant-project-mohamedbehiry
+git clone https://github.com/mohamedbehiryy/fairwheel-used-car-assistant.git
+cd fairwheel-used-car-assistant
 python3.13 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-All data files, including the original Kaggle file, are in the repository, so the app and the data scripts work without a download.
+The app works right after the setup: the small data files it needs and the 4 trained models are in the repository.
+The 5 large data files (about 165 MB) are not. To run the data scripts, rebuild them as described in [Rebuild the data](#rebuild-the-data).
 
 # Data
 
@@ -59,22 +56,38 @@ https://www.kaggle.com/datasets/wspirat/germany-used-cars-dataset-2023
 
 Licence: CC0: Public Domain
 
-Files in `data/`, in the order they are made:
+Files in `data/`, in the order they are made. "In repo: no" means the file is too large for the repository and is made again with the steps in [Rebuild the data](#rebuild-the-data).
 
-| File | Rows | What it contains | Made by |
-|---|---|---|---|
-| `original-data.csv` | 251,079 | the original Kaggle file, unchanged | download from Kaggle |
-| `cleaned-data.csv` | 241,526 | the offers after cleaning (no duplicates, no shifted rows, plausible values) | `code_04_clean_data.py` |
-| `labelled-data.csv` | 161,145 | the cleaned offers that have a deal class (good deal, fair, overpriced), with the mileage and power bands | `code_06_create_label.py` |
-| `transformed-data.csv` | 161,145 | the labelled offers plus `car_age`, `km_per_year` and `log_price`, and a column `split` (128,916 train, 32,229 test) | `code_07_features.py` |
-| `fake-data.csv` | 14,653 | generated (fake) offers made from the real training offers | `code_08_fake_data.py` |
-| `augmented-data.csv` | 143,569 | the real training offers plus the fake offers (column `is_fake`), the data the "with fake" models are trained on | `code_08_fake_data.py` |
-| `real-data-sample.csv` | 5,000 | random real training offers for the real-data page | `code_11_app_data.py` |
-| `car-options.csv` | 486 | the brand/model combinations with at least 20 training offers and their typical values, for the input widgets and the chatbot | `code_11_app_data.py` |
-| `lookup-cars.csv.gz` | 226,164 | the cleaned real offers of these models, for the chatbot lookups | `code_11_app_data.py` |
-| `dataset-sizes.csv` | 3 | the number of real training, real test and fake cars, shown in the app | `code_11_app_data.py` |
+| File | Rows | What it contains | Made by | In repo |
+|---|---|---|---|---|
+| `original-data.csv` | 251,079 | the original Kaggle file, unchanged | download from Kaggle | no |
+| `cleaned-data.csv` | 241,526 | the offers after cleaning (no duplicates, no shifted rows, plausible values) | `code_04_clean_data.py` | no |
+| `labelled-data.csv` | 161,145 | the cleaned offers that have a deal class (good deal, fair, overpriced), with the mileage and power bands | `code_06_create_label.py` | no |
+| `transformed-data.csv` | 161,145 | the labelled offers plus `car_age`, `km_per_year` and `log_price`, and a column `split` (128,916 train, 32,229 test) | `code_07_features.py` | no |
+| `fake-data.csv` | 14,653 | generated (fake) offers made from the real training offers | `code_08_fake_data.py` | yes |
+| `augmented-data.csv` | 143,569 | the real training offers plus the fake offers (column `is_fake`), the data the "with fake" models are trained on | `code_08_fake_data.py` | no |
+| `real-data-sample.csv` | 5,000 | random real training offers for the real-data page (the small sample of the real data) | `code_11_app_data.py` | yes |
+| `car-options.csv` | 486 | the brand/model combinations with at least 20 training offers and their typical values, for the input widgets and the chatbot | `code_11_app_data.py` | yes |
+| `lookup-cars.csv.gz` | 226,164 | the cleaned real offers of these models, for the chatbot lookups | `code_11_app_data.py` | yes |
+| `dataset-sizes.csv` | 3 | the number of real training, real test and fake cars, shown in the app | `code_11_app_data.py` | yes |
 
 The one-hot encoding and scaling are not stored as a file: they are done inside the scikit-learn pipeline and saved with the models in `models/`.
+
+## Rebuild the data
+
+1. Download the dataset from Kaggle: https://www.kaggle.com/datasets/wspirat/germany-used-cars-dataset-2023 (licence CC0, a free Kaggle account is needed).
+2. Unzip it and save the CSV file as `data/original-data.csv`.
+3. Run the data scripts from the project folder, in this order:
+
+   ```bash
+   python code_04_clean_data.py     # -> data/cleaned-data.csv
+   python code_06_create_label.py   # -> data/labelled-data.csv
+   python code_07_features.py       # -> data/transformed-data.csv
+   python code_08_fake_data.py      # -> data/fake-data.csv, data/augmented-data.csv
+   ```
+
+After that, every script in [Data processing](#data-processing) works.
+`code_10_tune_evaluate.py` and `code_11_app_data.py` overwrite the models and app files in the repository with newly built ones.
 
 # Basic Usage
 
@@ -92,7 +105,7 @@ Will be added for the final submission.
 
 ## What you can ask the chatbot
 
-Type a message or click a button. The details of each use case are on the [Use Cases](https://mygit.th-deg.de/mb06986/assistant-project-mohamedbehiry/-/wikis/Use-Cases) page of the Wiki.
+Type a message or click a button. The details of each use case are on the [Use Cases](docs/wiki/Use-Cases.md) page of the project documentation.
 
 | Use case | Example |
 |---|---|
@@ -121,7 +134,7 @@ Type a message or click a button. The details of each use case are on the [Use C
 
 The recording goes to Google speech recognition, so voice input needs an internet connection.
 The recognised words go through the same `reply()` function as typed text, so every use case works by voice, and typing always works as a fallback.
-pyttsx3 reads the answers aloud (`src/voice.py`). On macOS it needs two small fixes, which are explained on the [Streamlit app](https://mygit.th-deg.de/mb06986/assistant-project-mohamedbehiry/-/wikis/Streamlit-App) page of the Wiki.
+pyttsx3 reads the answers aloud (`src/voice.py`). On macOS it needs two small fixes, which are explained on the [Streamlit app](docs/wiki/Streamlit-App.md) page of the project documentation.
 
 ## Lena, the buyer: check an offer and find cheaper cars (UC1 -> UC2)
 
@@ -174,7 +187,7 @@ python code_14_voice_test.py          # microphone test: speak for 5 seconds, se
 | Train/test split (80/20, stratified by deal class) | 128,916 train, 32,229 test |
 | Fake data | 14,653 offers |
 
-The details are in the Wiki.
+The details are in the [project documentation](docs/wiki/Home.md).
 
 # Project structure
 
